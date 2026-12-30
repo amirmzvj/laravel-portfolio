@@ -57,6 +57,23 @@
 
                 <aside class="summary-card reveal">
                     <h2>خلاصه‌ی سفارش</h2>
+                    @php
+                        $payableForShipping = $total - $discount;
+                        $shippingPercent = min(100, (int) round($payableForShipping / 500000 * 100));
+                    @endphp
+                    <div class="free-shipping-progress">
+                        @if ($remainingForFreeShipping > 0)
+                            <p>فقط <strong>{{ \App\Support\Fa::money($remainingForFreeShipping) }}</strong> تا ارسال رایگان فاصله داری! 🚚</p>
+                        @else
+                            <p class="free-shipping-done">تبریک! ارسال سفارشت <strong>رایگان</strong> شد. 🎉</p>
+                        @endif
+                        <div class="free-shipping-bar" role="progressbar"
+                             aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ $shippingPercent }}"
+                             aria-label="پیشرفت تا ارسال رایگان">
+                            <div class="free-shipping-fill" style="width: {{ $shippingPercent }}%"></div>
+                        </div>
+                        <small>{{ \App\Support\Fa::digits($shippingPercent) }}٪ از مسیر ارسال رایگان (سفارش بالای {{ \App\Support\Fa::money(500000) }})</small>
+                    </div>
                     <div class="summary-row"><span>جمع کالاها</span><strong>{{ \App\Support\Fa::money($total) }}</strong></div>
                     @if ($discount > 0)
                         <div class="summary-row summary-discount">
@@ -95,6 +112,20 @@
                     <a class="btn btn-ghost btn-block" href="{{ route('shop.index') }}">ادامه‌ی خرید</a>
                 </aside>
             </div>
+
+            @if ($suggestions->isNotEmpty())
+                <div class="section-head reveal cart-suggestions-head">
+                    <div>
+                        <span class="eyebrow">پیشنهاد نوا شاپ</span>
+                        <h2>{{ $remainingForFreeShipping > 0 ? 'این‌ها رو اضافه کن تا ارسال رایگان بشه' : 'این‌ها رو هم شاید دوست داشته باشی' }}</h2>
+                    </div>
+                </div>
+                <div class="product-grid">
+                    @foreach ($suggestions as $suggestion)
+                        @include('partials.product-card', ['product' => $suggestion])
+                    @endforeach
+                </div>
+            @endif
         @endif
     </section>
 @endsection

@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="demo">
+    <meta name="description" content="نوا شاپ — فروشگاه اینترنتی کالای دیجیتال، مد، زیبایی و سبک زندگی با ارسال سریع و ضمانت اصالت کالا.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="نوا شاپ">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:title" content="خانه | نوا شاپ">
+    <meta property="og:description" content="فروشگاه اینترنتی کالای دیجیتال، مد، زیبایی و سبک زندگی با ارسال سریع و ضمانت اصالت کالا.">
+    <meta property="og:url" content="">
+    <meta property="og:image" content="./images/photo-1441986300917-64674bd600d8.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>خانه | نوا شاپ</title>
+        <link rel="stylesheet" href="./css/app.css">
+</head>
+<body><div dir="rtl" style="position:relative;z-index:9999;background:#111827;color:#f9fafb;font:14px/1.9 Vazirmatn,Tahoma,sans-serif;text-align:center;padding:8px 12px">نسخه‌ی نمایشی استاتیک روی GitHub Pages — بات پشتیبانی در این نسخه سمت‌کاربر (با داده‌های نمونه) کار می‌کند و عملیات سروری مثل ثبت سفارش یا رزرو بازدید ثبت نمی‌شوند. <a href="./../index.html" style="color:#fbbf24">بازگشت به فهرست دموها</a> · <a href="https://github.com/amirmzvj/laravel-portfolio" style="color:#fbbf24">کد منبع در GitHub</a></div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <header class="site-header">
+    <div class="container header-inner">
+        <a class="logo" href="./index.html">
+            <span class="logo-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
+            </span>
+            نوا<span>شاپ</span>
+        </a>
+
+        <nav class="main-nav" id="mainNav" aria-label="ناوبری اصلی">
+            <a href="./index.html" class="active">خانه</a>
+            <a href="./shop.html" class="">فروشگاه</a>
+            <a href="./shop.html?only_discount=1">پیشنهادهای شگفت‌انگیز</a>
+            <a href="./wishlist.html" class="">علاقه‌مندی‌ها</a>
+            <a href="./track-order.html" class="">پیگیری سفارش</a>
+            <a href="./compare.html" class="">
+                مقایسه
+                            </a>
+        </nav>
+
+        <form class="header-search" action="./shop.html" method="get" role="search">
+            <input type="search" name="q" value="" placeholder="جستجوی کالا…" aria-label="جستجوی کالا"
+                   data-suggest="./search/suggest" autocomplete="off">
+            <div class="search-suggestions" hidden></div>
+            <button type="submit" aria-label="جستجو">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            </button>
+        </form>
+
+        <div class="header-actions">
+            <a class="icon-btn" href="./wishlist.html" aria-label="علاقه‌مندی‌ها">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg>
+            </a>
+            <a class="icon-btn cart-btn" href="./cart.html" aria-label="سبد خرید">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+                            </a>
+            <button class="icon-btn menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+        </div>
+    </div>
+</header>
+
+    <main>
+            <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-copy reveal">
+                <span class="eyebrow">جشنواره‌ی فروش نوا شاپ</span>
+                <h1>هر چیزی که دوست داری،<br><span class="gradient-text">یک کلیک با تو فاصله داره</span></h1>
+                <p>از جدیدترین گجت‌ها تا مد و دکوراسیون؛ کالای اصل با ضمانت، ارسال سریع به سراسر کشور و پرداخت امن.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary btn-lg" href="./shop.html">شروع خرید</a>
+                    <a class="btn btn-ghost btn-lg" href="./shop.html?only_discount=1">پیشنهادهای شگفت‌انگیز</a>
+                </div>
+                <div class="trending-searches">
+                    <span>جستجوهای پرطرفدار:</span>
+                                            <a href="./shop.html?q=%D9%87%D8%AF%D9%81%D9%88%D9%86">هدفون</a>
+                                            <a href="./shop.html?q=%D8%B3%D8%A7%D8%B9%D8%AA%20%D9%87%D9%88%D8%B4%D9%85%D9%86%D8%AF">ساعت هوشمند</a>
+                                            <a href="./shop.html?q=%D8%A7%DB%8C%D8%B1%D8%A8%D8%A7%D8%AF%D8%B2">ایربادز</a>
+                                            <a href="./shop.html?q=%D8%B9%D8%B7%D8%B1">عطر</a>
+                                            <a href="./shop.html?q=%DA%A9%D9%81%D8%B4%20%D8%B1%D8%A7%D9%86%DB%8C%D9%86%DA%AF">کفش رانینگ</a>
+                                    </div>
+                <ul class="hero-stats">
+                    <li><strong>۱۲۰+</strong><span>هزار مشتری</span></li>
+                    <li><strong>۴٫۸</strong><span>امتیاز رضایت</span></li>
+                    <li><strong>۲۴ ساعته</strong><span>ارسال سریع</span></li>
+                </ul>
+            </div>
+            <div class="hero-media reveal">
+                <img src="./images/photo-1441986300917-64674bd600d8.jpg"
+                     alt="ویترین فروشگاه نوا شاپ">
+                <div class="hero-card hero-card-top">
+                    <strong>ارسال رایگان</strong>
+                    <span>برای سفارش‌های بالای ۵۰۰ هزار تومان</span>
+                </div>
+                <div class="hero-card hero-card-bottom">
+                    <strong>۷ روز مهلت بازگشت</strong>
+                    <span>بدون قید و شرط</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section container">
+        <div class="section-head reveal">
+            <div>
+                <span class="eyebrow">دسته‌بندی‌ها</span>
+                <h2>بر اساس سلیقه‌ات خرید کن</h2>
+            </div>
+            <a class="text-link" href="./shop.html">مشاهده‌ی همه‌ی کالاها ←</a>
+        </div>
+        <div class="category-grid">
+                            <a class="category-tile reveal" href="./shop.html?category=digital">
+                    <img src="./images/photo-1496181133206-80ce9b88a853.jpg" alt="کالای دیجیتال" loading="lazy">
+                    <span class="category-info">
+                        <strong>کالای دیجیتال</strong>
+                        <small>۶ کالا</small>
+                    </span>
+                </a>
+                            <a class="category-tile reveal" href="./shop.html?category=audio">
+                    <img src="./images/photo-1505740420928-5e560c06d30e.jpg" alt="صوتی و تصویری" loading="lazy">
+                    <span class="category-info">
+                        <strong>صوتی و تصویری</strong>
+                        <small>۳ کالا</small>
+                    </span>
+                </a>
+                            <a class="category-tile reveal" href="./shop.html?category=fashion">
+                    <img src="./images/photo-1542291026-7eec264c27ff.jpg" alt="مد و پوشاک" loading="lazy">
+                    <span class="category-info">
+                        <strong>مد و پوشاک</strong>
+                        <small>۳ کالا</small>
+                    </span>
+                </a>
+                            <a class="category-tile reveal" href="./shop.html?category=beauty">
+                    <img src="./images/photo-1541643600914-78b084683601.jpg" alt="زیبایی و سلامت" loading="lazy">
+                    <span class="category-info">
+                        <strong>زیبایی و سلامت</strong>
+                        <small>۲ کالا</small>
+                    </span>
+                </a>
+                            <a class="category-tile reveal" href="./shop.html?category=home">
+                    <img src="./images/photo-1592078615290-033ee584e267.jpg" alt="خانه و سبک زندگی" loading="lazy">
+                    <span class="category-info">
+                        <strong>خانه و سبک زندگی</strong>
+                        <small>۲ کالا</small>
+                    </span>
+                </a>
+                    </div>
+    </section>
+
+            <section class="section section-amazing">
+            <div class="container">
+                <div class="section-head reveal">
+                    <div>
+                        <span class="eyebrow eyebrow-hot">پیشنهاد شگفت‌انگیز</span>
+                        <h2>تخفیف‌های داغ این هفته</h2>
+                    </div>
+                    <a class="text-link" href="./shop.html?only_discount=1">همه‌ی تخفیف‌ها ←</a>
+                </div>
+                <div class="product-grid">
+                                            <article class="product-card reveal">
+    <a class="product-media" href="./products/retro-polarized-sunglasses.html">
+        <img src="./images/photo-1572635196237-14b3f281503f.jpg" alt="عینک آفتابی پولاریزه رترو" loading="lazy">
+                    <span class="discount-badge">۳۲٪ تخفیف</span>
+                    </a>
+
+    <form class="wishlist-form" action="./wishlist/retro-polarized-sunglasses" method="post">
+        <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">        <button type="submit" class="wishlist-btn"
+                aria-label="افزودن به علاقه‌مندی‌ها">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg>
+        </button>
+    </form>
+
+    <div class="product-body">
+        <span class="product-category">مد و پوشاک</span>
+        <h3><a href="./products/retro-polarized-sunglasses.html">عینک آفتابی پولاریزه رترو</a></h3>
+        <div class="product-meta">
+            <span class="rating">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+                ۴٫۴
+            </span>
+            <span>۴۱۰ فروش</span>
+        </div>
+                    <div class="stock-progress" aria-label="۸۶ درصد فروخته شده">
+                <div class="stock-progress-bar" style="width: 86%"></div>
+            </div>
+            <small class="stock-progress-label">
+                ۸۶٪ فروخته شده
+                            </small>
+                <div class="product-price">
+                            <del>۱,۸۹۰,۰۰۰ تومان</del>
+                        <strong>۱,۲۹۰,۰۰۰ تومان</strong>
+        </div>
+        <form class="add-to-cart-form" action="./cart/add/retro-polarized-sunglasses" method="post">
+            <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">            <button type="submit" class="btn btn-primary btn-block" >
+                افزودن به سبد خرید
+            </button>
+        </form>
+        <div class="card-actions">
+            <button type="button" class="card-action-btn" data-quick-view="./products/retro-polarized-sunglasses/quick-view">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                مشاهده‌ی سریع
+            </button>
+            <form action="./compare/retro-polarized-sunglasses" method="post">
+                <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">                <button type="submit" class="card-action-btn"
+                        aria-pressed="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3v18M16 3v18M3 8h5M3 16h5M16 8h5M16 16h5"/></svg>
+                    مقایسه
+                </button>
+            </form>
+        </div>
+    </div>
+</article>
+                                            <article class="product-card reveal">
+    <a class="product-media" href="./products/nova-pro-headphones.html">
+        <img src="./images/photo-1505740420928-5e560c06d30e.jpg" alt="هدفون بی‌سیم نوا پرو" loading="lazy">
+                    <span class="discount-badge">۲۵٪ تخفیف</span>
+                    </a>
+
+    <form class="wishlist-form" action="./wishlist/nova-pro-headphones" method="post">
+        <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">        <button type="submit" class="wishlist-btn"
+                aria-label="افزودن به علاقه‌مندی‌ها">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg>
+        </button>
+    </form>
+
+    <div class="product-body">
+        <span class="product-category">صوتی و تصویری</span>
+        <h3><a href="./products/nova-pro-headphones.html">هدفون بی‌سیم نوا پرو</a></h3>
+        <div class="product-meta">
+            <span class="rating">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+                ۴٫۸
+            </span>
+            <span>۱,۳۲۰ فروش</span>
+        </div>
+                    <div class="stock-progress" aria-label="۹۸ درصد فروخته شده">
+                <div class="stock-progress-bar" style="width: 98%"></div>
+            </div>
+            <small class="stock-progress-label">
+                ۹۸٪ فروخته شده
+                            </small>
+                <div class="product-price">
+                            <del>۶,۵۰۰,۰۰۰ تومان</del>
+                        <strong>۴,۸۹۰,۰۰۰ تومان</strong>
+        </div>
+        <form class="add-to-cart-form" action="./cart/add/nova-pro-headphones" method="post">
+            <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">            <button type="submit" class="btn btn-primary btn-block" >
+                افزودن به سبد خرید
+            </button>
+        </form>
+        <div class="card-actions">
+            <button type="button" class="card-action-btn" data-quick-view="./products/nova-pro-headphones/quick-view">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                مشاهده‌ی سریع
+            </button>
+            <form action="./compare/nova-pro-headphones" method="post">
+                <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">                <button type="submit" class="card-action-btn"
+                        aria-pressed="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3v18M16 3v18M3 8h5M3 16h5M16 8h5M16 16h5"/></svg>
+                    مقایسه
+                </button>
+            </form>
+        </div>
+    </div>
+</article>
+                                            <article class="product-card reveal">
+    <a class="product-media" href="./products/ergonomic-wireless-mouse.html">
+        <img src="./images/photo-1527864550417-7fd91fc51a46.jpg" alt="ماوس بی‌سیم ارگونومیک" loading="lazy">
+                    <span class="discount-badge">۲۴٪ تخفیف</span>
+                    </a>
+
+    <form class="wishlist-form" action="./wishlist/ergonomic-wireless-mouse" method="post">
+        <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">        <button type="submit" class="wishlist-btn"
+                aria-label="افزودن به علاقه‌مندی‌ها">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg>
+        </button>
+    </form>
+
+    <div class="product-body">
+        <span class="product-category">کالای دیجیتال</span>
+        <h3><a href="./products/ergonomic-wireless-mouse.html">ماوس بی‌سیم ارگونومیک</a></h3>
+        <div class="product-meta">
+            <span class="rating">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+                ۴٫۵
+            </span>
+            <span>۱,۱۲۰ فروش</span>
+        </div>
+                    <div class="stock-progress" aria-label="۹۳ درصد فروخته شده">
+                <div class="stock-progress-bar" style="width: 93%"></div>
+            </div>
+            <small class="stock-progress-label">
+                ۹۳٪ فروخته شده
+                            </small>
+                <div class="product-price">
+                            <del>۱,۹۵۰,۰۰۰ تومان</del>
+                        <strong>۱,۴۸۰,۰۰۰ تومان</strong>
+        </div>
+        <form class="add-to-cart-form" action="./cart/add/ergonomic-wireless-mouse" method="post">
+            <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">            <button type="submit" class="btn btn-primary btn-block" >
+                افزودن به سبد خرید
+            </button>
+        </form>
+        <div class="card-actions">
+            <button type="button" class="card-action-btn" data-quick-view="./products/ergonomic-wireless-mouse/quick-view">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                مشاهده‌ی سریع
+            </button>
+            <form action="./compare/ergonomic-wireless-mouse" method="post">
+                <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">                <button type="submit" class="card-action-btn"
+                        aria-pressed="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3v18M16 3v18M3 8h5M3 16h5M16 8h5M16 16h5"/></svg>
+                    مقایسه
+                </button>
+            </form>
+        </div>
+    </div>
+</article>
+                                            <article class="product-card reveal">
+    <a class="product-media" href="./products/vitamin-c-serum.html">
+        <img src="./images/photo-1620916566398-39f1143ab7be.jpg" alt="سرم ویتامین C روشن‌کننده" loading="lazy">
+                    <span class="discount-badge">۲۳٪ تخفیف</span>
+                    </a>
+
+    <form class="wishlist-form" action="./wishlist/vitamin-c-serum" method="post">
+        <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">        <button type="submit" class="wishlist-btn"
+                aria-label="افزودن به علاقه‌مندی‌ها">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg>
+        </button>
+    </form>
+
+    <div class="product-body">
+        <span class="product-category">زیبایی و سلامت</span>
+        <h3><a href="./products/vitamin-c-serum.html">سرم ویتامین C روشن‌کننده</a></h3>
+        <div class="product-meta">
+            <span class="rating">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+                ۴٫۵
+            </span>
+            <span>۱,۵۴۰ فروش</span>
+        </div>
+                    <div class="stock-progress" aria-label="۹۳ درصد فروخته شده">
+                <div class="stock-progress-bar" style="width: 93%"></div>
+            </div>
+            <small class="stock-progress-label">
+                ۹۳٪ فروخته شده
+                            </small>
+                <div class="product-price">
+                            <del>۱,۱۵۰,۰۰۰ تومان</del>
+                        <strong>۸۹۰,۰۰۰ تومان</strong>
+        </div>
+        <form class="add-to-cart-form" action="./cart/add/vitamin-c-serum" method="post">
+            <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">            <button type="submit" class="btn btn-primary btn-block" >
+                افزودن به سبد خرید
+            </button>
+        </form>
+        <div class="card-actions">
+            <button type="button" class="card-action-btn" data-quick-view="./products/vitamin-c-serum/quick-view">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                مشاهده‌ی سریع
+            </button>
+            <form action="./compare/vitamin-c-serum" method="post">
+                <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">                <button type="submit" class="card-action-btn"
+                        aria-pressed="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3v18M16 3v18M3 8h5M3 16h5M16 8h5M16 16h5"/></svg>
+                    مقایسه
+                </button>
+            </form>
+        </div>
+    </div>
+</article>
+                                    </div>
+            </div>
+        </section>
+    
+    <section class="section section-alt">
+        <div class="container">
+            <div class="section-head reveal">
+                <div>
+                    <span class="eyebrow">منتخب نوا شاپ</span>
+                    <h2>کالاهای ویژه</h2>
+                </div>
+                <a class="text-link" href="./shop.html?sort=best-selling">پرفروش‌ترین‌ها ←</a>
+            </div>
+            <div class="product-grid">
+                                    <article class="product-card reveal">
+    <a class="product-media" href="./products/nova-air-14-laptop.html">
+        <img src="./images/photo-1496181133206-80ce9b88a853.jpg" alt="لپ‌تاپ اولترابوک نوا ایر ۱۴" loading="lazy">
+                    <span class="discount-badge">۹٪ تخفیف</span>
+                    </a>
+
+    <form class="wishlist-form" action="./wishlist/nova-air-14-laptop" method="post">
+        <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">        <button type="submit" class="wishlist-btn"
+                aria-label="افزودن به علاقه‌مندی‌ها">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg>
+        </button>
+    </form>
+
+    <div class="product-body">
+        <span class="product-category">کالای دیجیتال</span>
+        <h3><a href="./products/nova-air-14-laptop.html">لپ‌تاپ اولترابوک نوا ایر ۱۴</a></h3>
+        <div class="product-meta">
+            <span class="rating">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+                ۴٫۹
+            </span>
+            <span>۲۱۰ فروش</span>
+        </div>
+                <div class="product-price">
+                            <del>۵۸,۰۰۰,۰۰۰ تومان</del>
+                        <strong>۵۲,۹۰۰,۰۰۰ تومان</strong>
+        </div>
+        <form class="add-to-cart-form" action="./cart/add/nova-air-14-laptop" method="post">
+            <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">            <button type="submit" class="btn btn-primary btn-block" >
+                افزودن به سبد خرید
+            </button>
+        </form>
+        <div class="card-actions">
+            <button type="button" class="card-action-btn" data-quick-view="./products/nova-air-14-laptop/quick-view">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                مشاهده‌ی سریع
+            </button>
+            <form action="./compare/nova-air-14-laptop" method="post">
+                <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">                <button type="submit" class="card-action-btn"
+                        aria-pressed="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3v18M16 3v18M3 8h5M3 16h5M16 8h5M16 16h5"/></svg>
+                    مقایسه
+                </button>
+            </form>
+        </div>
+    </div>
+</article>
+                                    <article class="product-card reveal">
+    <a class="product-media" href="./products/nova-pro-headphones.html">
+        <img src="./images/photo-1505740420928-5e560c06d30e.jpg" alt="هدفون بی‌سیم نوا پرو" loading="lazy">
+                    <span class="discount-badge">۲۵٪ تخفیف</span>
+                    </a>
+
+    <form class="wishlist-form" action="./wishlist/nova-pro-headphones" method="post">
+        <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">        <button type="submit" class="wishlist-btn"
+                aria-label="افزودن به علاقه‌مندی‌ها">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg>
+        </button>
+    </form>
+
+    <div class="product-body">
+        <span class="product-category">صوتی و تصویری</span>
+        <h3><a href="./products/nova-pro-headphones.html">هدفون بی‌سیم نوا پرو</a></h3>
+        <div class="product-meta">
+            <span class="rating">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+                ۴٫۸
+            </span>
+            <span>۱,۳۲۰ فروش</span>
+        </div>
+                <div class="product-price">
+                            <del>۶,۵۰۰,۰۰۰ تومان</del>
+                        <strong>۴,۸۹۰,۰۰۰ تومان</strong>
+        </div>
+        <form class="add-to-cart-form" action="./cart/add/nova-pro-headphones" method="post">
+            <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">            <button type="submit" class="btn btn-primary btn-block" >
+                افزودن به سبد خرید
+            </button>
+        </form>
+        <div class="card-actions">
+            <button type="button" class="card-action-btn" data-quick-view="./products/nova-pro-headphones/quick-view">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                مشاهده‌ی سریع
+            </button>
+            <form action="./compare/nova-pro-headphones" method="post">
+                <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">                <button type="submit" class="card-action-btn"
+                        aria-pressed="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3v18M16 3v18M3 8h5M3 16h5M16 8h5M16 16h5"/></svg>
+                    مقایسه
+                </button>
+            </form>
+        </div>
+    </div>
+</article>
+                                    <article class="product-card reveal">
+    <a class="product-media" href="./products/modern-velvet-armchair.html">
+        <img src="./images/photo-1592078615290-033ee584e267.jpg" alt="صندلی راحتی مدرن مخمل" loading="lazy">
+                    </a>
+
+    <form class="wishlist-form" action="./wishlist/modern-velvet-armchair" method="post">
+        <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">        <button type="submit" class="wishlist-btn"
+                aria-label="افزودن به علاقه‌مندی‌ها">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg>
+        </button>
+    </form>
+
+    <div class="product-body">
+        <span class="product-category">خانه و سبک زندگی</span>
+        <h3><a href="./products/modern-velvet-armchair.html">صندلی راحتی مدرن مخمل</a></h3>
+        <div class="product-meta">
+            <span class="rating">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+                ۴٫۸
+            </span>
+            <span>۱۷۵ فروش</span>
+        </div>
+                <div class="product-price">
+                        <strong>۹,۸۰۰,۰۰۰ تومان</strong>
+        </div>
+        <form class="add-to-cart-form" action="./cart/add/modern-velvet-armchair" method="post">
+            <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">            <button type="submit" class="btn btn-primary btn-block" >
+                افزودن به سبد خرید
+            </button>
+        </form>
+        <div class="card-actions">
+            <button type="button" class="card-action-btn" data-quick-view="./products/modern-velvet-armchair/quick-view">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                مشاهده‌ی سریع
+            </button>
+            <form action="./compare/modern-velvet-armchair" method="post">
+                <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">                <button type="submit" class="card-action-btn"
+                        aria-pressed="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3v18M16 3v18M3 8h5M3 16h5M16 8h5M16 16h5"/></svg>
+                    مقایسه
+                </button>
+            </form>
+        </div>
+    </div>
+</article>
+                                    <article class="product-card reveal">
+    <a class="product-media" href="./products/nova-watch-9.html">
+        <img src="./images/photo-1523275335684-37898b6baf30.jpg" alt="ساعت هوشمند نوا واچ سری ۹" loading="lazy">
+                    <span class="discount-badge">۱۵٪ تخفیف</span>
+                    </a>
+
+    <form class="wishlist-form" action="./wishlist/nova-watch-9" method="post">
+        <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">        <button type="submit" class="wishlist-btn"
+                aria-label="افزودن به علاقه‌مندی‌ها">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg>
+        </button>
+    </form>
+
+    <div class="product-body">
+        <span class="product-category">کالای دیجیتال</span>
+        <h3><a href="./products/nova-watch-9.html">ساعت هوشمند نوا واچ سری ۹</a></h3>
+        <div class="product-meta">
+            <span class="rating">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+                ۴٫۷
+            </span>
+            <span>۹۴۰ فروش</span>
+        </div>
+                <div class="product-price">
+                            <del>۹,۹۰۰,۰۰۰ تومان</del>
+                        <strong>۸,۴۵۰,۰۰۰ تومان</strong>
+        </div>
+        <form class="add-to-cart-form" action="./cart/add/nova-watch-9" method="post">
+            <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">            <button type="submit" class="btn btn-primary btn-block" >
+                افزودن به سبد خرید
+            </button>
+        </form>
+        <div class="card-actions">
+            <button type="button" class="card-action-btn" data-quick-view="./products/nova-watch-9/quick-view">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                مشاهده‌ی سریع
+            </button>
+            <form action="./compare/nova-watch-9" method="post">
+                <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">                <button type="submit" class="card-action-btn"
+                        aria-pressed="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3v18M16 3v18M3 8h5M3 16h5M16 8h5M16 16h5"/></svg>
+                    مقایسه
+                </button>
+            </form>
+        </div>
+    </div>
+</article>
+                                    <article class="product-card reveal">
+    <a class="product-media" href="./products/urban-waterproof-backpack.html">
+        <img src="./images/photo-1553062407-98eeb64c6a62.jpg" alt="کوله‌پشتی شهری ضدآب" loading="lazy">
+                    <span class="discount-badge">۲۲٪ تخفیف</span>
+                    </a>
+
+    <form class="wishlist-form" action="./wishlist/urban-waterproof-backpack" method="post">
+        <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">        <button type="submit" class="wishlist-btn"
+                aria-label="افزودن به علاقه‌مندی‌ها">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg>
+        </button>
+    </form>
+
+    <div class="product-body">
+        <span class="product-category">مد و پوشاک</span>
+        <h3><a href="./products/urban-waterproof-backpack.html">کوله‌پشتی شهری ضدآب</a></h3>
+        <div class="product-meta">
+            <span class="rating">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+                ۴٫۷
+            </span>
+            <span>۵۸۵ فروش</span>
+        </div>
+                <div class="product-price">
+                            <del>۲,۷۵۰,۰۰۰ تومان</del>
+                        <strong>۲,۱۵۰,۰۰۰ تومان</strong>
+        </div>
+        <form class="add-to-cart-form" action="./cart/add/urban-waterproof-backpack" method="post">
+            <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">            <button type="submit" class="btn btn-primary btn-block" >
+                افزودن به سبد خرید
+            </button>
+        </form>
+        <div class="card-actions">
+            <button type="button" class="card-action-btn" data-quick-view="./products/urban-waterproof-backpack/quick-view">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                مشاهده‌ی سریع
+            </button>
+            <form action="./compare/urban-waterproof-backpack" method="post">
+                <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">                <button type="submit" class="card-action-btn"
+                        aria-pressed="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3v18M16 3v18M3 8h5M3 16h5M16 8h5M16 16h5"/></svg>
+                    مقایسه
+                </button>
+            </form>
+        </div>
+    </div>
+</article>
+                                    <article class="product-card reveal">
+    <a class="product-media" href="./products/wood-amber-perfume.html">
+        <img src="./images/photo-1541643600914-78b084683601.jpg" alt="عطر ادکلن چوب و عنبر" loading="lazy">
+                    <span class="discount-badge">۲۰٪ تخفیف</span>
+                    </a>
+
+    <form class="wishlist-form" action="./wishlist/wood-amber-perfume" method="post">
+        <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">        <button type="submit" class="wishlist-btn"
+                aria-label="افزودن به علاقه‌مندی‌ها">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg>
+        </button>
+    </form>
+
+    <div class="product-body">
+        <span class="product-category">زیبایی و سلامت</span>
+        <h3><a href="./products/wood-amber-perfume.html">عطر ادکلن چوب و عنبر</a></h3>
+        <div class="product-meta">
+            <span class="rating">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+                ۴٫۷
+            </span>
+            <span>۹۲۰ فروش</span>
+        </div>
+                <div class="product-price">
+                            <del>۳,۶۰۰,۰۰۰ تومان</del>
+                        <strong>۲,۸۹۰,۰۰۰ تومان</strong>
+        </div>
+        <form class="add-to-cart-form" action="./cart/add/wood-amber-perfume" method="post">
+            <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">            <button type="submit" class="btn btn-primary btn-block" >
+                افزودن به سبد خرید
+            </button>
+        </form>
+        <div class="card-actions">
+            <button type="button" class="card-action-btn" data-quick-view="./products/wood-amber-perfume/quick-view">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                مشاهده‌ی سریع
+            </button>
+            <form action="./compare/wood-amber-perfume" method="post">
+                <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">                <button type="submit" class="card-action-btn"
+                        aria-pressed="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3v18M16 3v18M3 8h5M3 16h5M16 8h5M16 16h5"/></svg>
+                    مقایسه
+                </button>
+            </form>
+        </div>
+    </div>
+</article>
+                                    <article class="product-card reveal">
+    <a class="product-media" href="./products/airflex-running-shoes.html">
+        <img src="./images/photo-1542291026-7eec264c27ff.jpg" alt="کفش رانینگ ایرفلکس" loading="lazy">
+                    </a>
+
+    <form class="wishlist-form" action="./wishlist/airflex-running-shoes" method="post">
+        <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">        <button type="submit" class="wishlist-btn"
+                aria-label="افزودن به علاقه‌مندی‌ها">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg>
+        </button>
+    </form>
+
+    <div class="product-body">
+        <span class="product-category">مد و پوشاک</span>
+        <h3><a href="./products/airflex-running-shoes.html">کفش رانینگ ایرفلکس</a></h3>
+        <div class="product-meta">
+            <span class="rating">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+                ۴٫۶
+            </span>
+            <span>۷۶۰ فروش</span>
+        </div>
+                <div class="product-price">
+                        <strong>۳,۶۹۰,۰۰۰ تومان</strong>
+        </div>
+        <form class="add-to-cart-form" action="./cart/add/airflex-running-shoes" method="post">
+            <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">            <button type="submit" class="btn btn-primary btn-block" >
+                افزودن به سبد خرید
+            </button>
+        </form>
+        <div class="card-actions">
+            <button type="button" class="card-action-btn" data-quick-view="./products/airflex-running-shoes/quick-view">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                مشاهده‌ی سریع
+            </button>
+            <form action="./compare/airflex-running-shoes" method="post">
+                <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">                <button type="submit" class="card-action-btn"
+                        aria-pressed="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3v18M16 3v18M3 8h5M3 16h5M16 8h5M16 16h5"/></svg>
+                    مقایسه
+                </button>
+            </form>
+        </div>
+    </div>
+</article>
+                                    <article class="product-card reveal">
+    <a class="product-media" href="./products/nova-phone-x2.html">
+        <img src="./images/photo-1511707171634-5f897ff02aa9.jpg" alt="گوشی هوشمند نوا فون X2" loading="lazy">
+                    </a>
+
+    <form class="wishlist-form" action="./wishlist/nova-phone-x2" method="post">
+        <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">        <button type="submit" class="wishlist-btn"
+                aria-label="افزودن به علاقه‌مندی‌ها">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg>
+        </button>
+    </form>
+
+    <div class="product-body">
+        <span class="product-category">کالای دیجیتال</span>
+        <h3><a href="./products/nova-phone-x2.html">گوشی هوشمند نوا فون X2</a></h3>
+        <div class="product-meta">
+            <span class="rating">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+                ۴٫۶
+            </span>
+            <span>۴۸۰ فروش</span>
+        </div>
+                <div class="product-price">
+                        <strong>۲۷,۵۰۰,۰۰۰ تومان</strong>
+        </div>
+        <form class="add-to-cart-form" action="./cart/add/nova-phone-x2" method="post">
+            <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">            <button type="submit" class="btn btn-primary btn-block" >
+                افزودن به سبد خرید
+            </button>
+        </form>
+        <div class="card-actions">
+            <button type="button" class="card-action-btn" data-quick-view="./products/nova-phone-x2/quick-view">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                مشاهده‌ی سریع
+            </button>
+            <form action="./compare/nova-phone-x2" method="post">
+                <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">                <button type="submit" class="card-action-btn"
+                        aria-pressed="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3v18M16 3v18M3 8h5M3 16h5M16 8h5M16 16h5"/></svg>
+                    مقایسه
+                </button>
+            </form>
+        </div>
+    </div>
+</article>
+                            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <div class="discount-banner reveal">
+            <div>
+                <span class="eyebrow eyebrow-light">فقط تا پایان هفته</span>
+                <h2>تا ۳۰٪ تخفیف روی کالاهای منتخب</h2>
+                <p>فرصت رو از دست نده؛ موجودی پیشنهادهای شگفت‌انگیز محدوده.</p>
+                <div class="countdown" data-countdown aria-label="زمان باقی‌مانده تا پایان جشنواره">
+                    <span class="countdown-label">پایان جشنواره تا:</span>
+                    <span class="countdown-box"><strong data-cd="days">۰</strong><small>روز</small></span>
+                    <span class="countdown-sep">:</span>
+                    <span class="countdown-box"><strong data-cd="hours">۰۰</strong><small>ساعت</small></span>
+                    <span class="countdown-sep">:</span>
+                    <span class="countdown-box"><strong data-cd="minutes">۰۰</strong><small>دقیقه</small></span>
+                    <span class="countdown-sep">:</span>
+                    <span class="countdown-box"><strong data-cd="seconds">۰۰</strong><small>ثانیه</small></span>
+                </div>
+            </div>
+            <a class="btn btn-light btn-lg" href="./shop.html?only_discount=1">دیدن تخفیف‌ها</a>
+        </div>
+    </section>
+
+    <section class="section container">
+        <div class="section-head reveal">
+            <div>
+                <span class="eyebrow">محبوب مشتری‌ها</span>
+                <h2>پرفروش‌ترین کالاها</h2>
+            </div>
+        </div>
+        <div class="product-grid">
+                            <article class="product-card reveal">
+    <a class="product-media" href="./products/nova-buds-earbuds.html">
+        <img src="./images/photo-1590658268037-6bf12165a8df.jpg" alt="ایربادز بی‌سیم نوا بادز" loading="lazy">
+                    <span class="discount-badge">۲۲٪ تخفیف</span>
+                    </a>
+
+    <form class="wishlist-form" action="./wishlist/nova-buds-earbuds" method="post">
+        <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">        <button type="submit" class="wishlist-btn"
+                aria-label="افزودن به علاقه‌مندی‌ها">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg>
+        </button>
+    </form>
+
+    <div class="product-body">
+        <span class="product-category">صوتی و تصویری</span>
+        <h3><a href="./products/nova-buds-earbuds.html">ایربادز بی‌سیم نوا بادز</a></h3>
+        <div class="product-meta">
+            <span class="rating">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+                ۴٫۶
+            </span>
+            <span>۲,۰۱۰ فروش</span>
+        </div>
+                <div class="product-price">
+                            <del>۳,۲۰۰,۰۰۰ تومان</del>
+                        <strong>۲,۴۹۰,۰۰۰ تومان</strong>
+        </div>
+        <form class="add-to-cart-form" action="./cart/add/nova-buds-earbuds" method="post">
+            <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">            <button type="submit" class="btn btn-primary btn-block" >
+                افزودن به سبد خرید
+            </button>
+        </form>
+        <div class="card-actions">
+            <button type="button" class="card-action-btn" data-quick-view="./products/nova-buds-earbuds/quick-view">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                مشاهده‌ی سریع
+            </button>
+            <form action="./compare/nova-buds-earbuds" method="post">
+                <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">                <button type="submit" class="card-action-btn"
+                        aria-pressed="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3v18M16 3v18M3 8h5M3 16h5M16 8h5M16 16h5"/></svg>
+                    مقایسه
+                </button>
+            </form>
+        </div>
+    </div>
+</article>
+                            <article class="product-card reveal">
+    <a class="product-media" href="./products/vitamin-c-serum.html">
+        <img src="./images/photo-1620916566398-39f1143ab7be.jpg" alt="سرم ویتامین C روشن‌کننده" loading="lazy">
+                    <span class="discount-badge">۲۳٪ تخفیف</span>
+                    </a>
+
+    <form class="wishlist-form" action="./wishlist/vitamin-c-serum" method="post">
+        <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">        <button type="submit" class="wishlist-btn"
+                aria-label="افزودن به علاقه‌مندی‌ها">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg>
+        </button>
+    </form>
+
+    <div class="product-body">
+        <span class="product-category">زیبایی و سلامت</span>
+        <h3><a href="./products/vitamin-c-serum.html">سرم ویتامین C روشن‌کننده</a></h3>
+        <div class="product-meta">
+            <span class="rating">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+                ۴٫۵
+            </span>
+            <span>۱,۵۴۰ فروش</span>
+        </div>
+                <div class="product-price">
+                            <del>۱,۱۵۰,۰۰۰ تومان</del>
+                        <strong>۸۹۰,۰۰۰ تومان</strong>
+        </div>
+        <form class="add-to-cart-form" action="./cart/add/vitamin-c-serum" method="post">
+            <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">            <button type="submit" class="btn btn-primary btn-block" >
+                افزودن به سبد خرید
+            </button>
+        </form>
+        <div class="card-actions">
+            <button type="button" class="card-action-btn" data-quick-view="./products/vitamin-c-serum/quick-view">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                مشاهده‌ی سریع
+            </button>
+            <form action="./compare/vitamin-c-serum" method="post">
+                <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">                <button type="submit" class="card-action-btn"
+                        aria-pressed="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3v18M16 3v18M3 8h5M3 16h5M16 8h5M16 16h5"/></svg>
+                    مقایسه
+                </button>
+            </form>
+        </div>
+    </div>
+</article>
+                            <article class="product-card reveal">
+    <a class="product-media" href="./products/nova-pro-headphones.html">
+        <img src="./images/photo-1505740420928-5e560c06d30e.jpg" alt="هدفون بی‌سیم نوا پرو" loading="lazy">
+                    <span class="discount-badge">۲۵٪ تخفیف</span>
+                    </a>
+
+    <form class="wishlist-form" action="./wishlist/nova-pro-headphones" method="post">
+        <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">        <button type="submit" class="wishlist-btn"
+                aria-label="افزودن به علاقه‌مندی‌ها">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg>
+        </button>
+    </form>
+
+    <div class="product-body">
+        <span class="product-category">صوتی و تصویری</span>
+        <h3><a href="./products/nova-pro-headphones.html">هدفون بی‌سیم نوا پرو</a></h3>
+        <div class="product-meta">
+            <span class="rating">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+                ۴٫۸
+            </span>
+            <span>۱,۳۲۰ فروش</span>
+        </div>
+                <div class="product-price">
+                            <del>۶,۵۰۰,۰۰۰ تومان</del>
+                        <strong>۴,۸۹۰,۰۰۰ تومان</strong>
+        </div>
+        <form class="add-to-cart-form" action="./cart/add/nova-pro-headphones" method="post">
+            <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">            <button type="submit" class="btn btn-primary btn-block" >
+                افزودن به سبد خرید
+            </button>
+        </form>
+        <div class="card-actions">
+            <button type="button" class="card-action-btn" data-quick-view="./products/nova-pro-headphones/quick-view">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                مشاهده‌ی سریع
+            </button>
+            <form action="./compare/nova-pro-headphones" method="post">
+                <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">                <button type="submit" class="card-action-btn"
+                        aria-pressed="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3v18M16 3v18M3 8h5M3 16h5M16 8h5M16 16h5"/></svg>
+                    مقایسه
+                </button>
+            </form>
+        </div>
+    </div>
+</article>
+                            <article class="product-card reveal">
+    <a class="product-media" href="./products/ergonomic-wireless-mouse.html">
+        <img src="./images/photo-1527864550417-7fd91fc51a46.jpg" alt="ماوس بی‌سیم ارگونومیک" loading="lazy">
+                    <span class="discount-badge">۲۴٪ تخفیف</span>
+                    </a>
+
+    <form class="wishlist-form" action="./wishlist/ergonomic-wireless-mouse" method="post">
+        <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">        <button type="submit" class="wishlist-btn"
+                aria-label="افزودن به علاقه‌مندی‌ها">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg>
+        </button>
+    </form>
+
+    <div class="product-body">
+        <span class="product-category">کالای دیجیتال</span>
+        <h3><a href="./products/ergonomic-wireless-mouse.html">ماوس بی‌سیم ارگونومیک</a></h3>
+        <div class="product-meta">
+            <span class="rating">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+                ۴٫۵
+            </span>
+            <span>۱,۱۲۰ فروش</span>
+        </div>
+                <div class="product-price">
+                            <del>۱,۹۵۰,۰۰۰ تومان</del>
+                        <strong>۱,۴۸۰,۰۰۰ تومان</strong>
+        </div>
+        <form class="add-to-cart-form" action="./cart/add/ergonomic-wireless-mouse" method="post">
+            <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">            <button type="submit" class="btn btn-primary btn-block" >
+                افزودن به سبد خرید
+            </button>
+        </form>
+        <div class="card-actions">
+            <button type="button" class="card-action-btn" data-quick-view="./products/ergonomic-wireless-mouse/quick-view">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                مشاهده‌ی سریع
+            </button>
+            <form action="./compare/ergonomic-wireless-mouse" method="post">
+                <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">                <button type="submit" class="card-action-btn"
+                        aria-pressed="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3v18M16 3v18M3 8h5M3 16h5M16 8h5M16 16h5"/></svg>
+                    مقایسه
+                </button>
+            </form>
+        </div>
+    </div>
+</article>
+                    </div>
+    </section>
+
+
+    <section class="section container">
+        <div class="wheel-section reveal">
+            <div class="wheel-copy">
+                <span class="eyebrow eyebrow-hot">گردونه‌ی شانس</span>
+                <h2>شانست رو امتحان کن، کد تخفیف ببر!</h2>
+                <p>هر روز یک بار می‌تونی گردونه رو بچرخونی. شاید کد تخفیف ۱۰ یا ۱۵ درصدی مهمون ما باشی.</p>
+                <button type="button" class="btn btn-primary btn-lg" id="wheelSpinBtn">چرخاندن گردونه</button>
+                <p class="wheel-result" id="wheelResult" role="status"></p>
+                <div class="wheel-code" id="wheelCode" hidden>
+                    <code id="wheelCodeText" dir="ltr"></code>
+                    <button type="button" class="btn btn-ghost" id="wheelCopyBtn">کپی کد</button>
+                </div>
+            </div>
+            <div class="wheel-wrap" aria-hidden="true">
+                <span class="wheel-pointer"></span>
+                <div class="wheel" id="fortuneWheel">
+                    <span class="wheel-label" style="--a:0deg">۱۰٪ تخفیف</span>
+                    <span class="wheel-label" style="--a:60deg">پوچ</span>
+                    <span class="wheel-label" style="--a:120deg">۱۵٪ تخفیف</span>
+                    <span class="wheel-label" style="--a:180deg">پوچ</span>
+                    <span class="wheel-label" style="--a:240deg">۱۰٪ تخفیف</span>
+                    <span class="wheel-label" style="--a:300deg">پوچ</span>
+                    <span class="wheel-center">نوا</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="section section-alt">
+        <div class="container">
+            <div class="section-head reveal">
+                <div>
+                    <span class="eyebrow">نظر مشتری‌ها</span>
+                    <h2>مشتری‌هامون چی می‌گن؟</h2>
+                </div>
+            </div>
+            <div class="testimonial-grid">
+                                    <figure class="testimonial reveal">
+                        <div class="stars" aria-label="امتیاز پنج از پنج">★★★★★</div>
+                        <blockquote>هدفون رو دوشنبه سفارش دادم، چهارشنبه دستم بود. بسته‌بندی عالی و کیفیت صدا فوق‌العاده‌ست.</blockquote>
+                        <figcaption><strong>سارا محمدی</strong><span>تهران</span></figcaption>
+                    </figure>
+                                    <figure class="testimonial reveal">
+                        <div class="stars" aria-label="امتیاز پنج از پنج">★★★★★</div>
+                        <blockquote>قیمت‌ها نسبت به بازار بهتره و پشتیبانی خیلی سریع جواب می‌ده. حتماً دوباره خرید می‌کنم.</blockquote>
+                        <figcaption><strong>امیر رضایی</strong><span>تبریز</span></figcaption>
+                    </figure>
+                                    <figure class="testimonial reveal">
+                        <div class="stars" aria-label="امتیاز پنج از پنج">★★★★★</div>
+                        <blockquote>یه کالا رو اشتباه سفارش داده بودم، بدون هیچ دردسری برگشت خورد و پولم سریع برگشت.</blockquote>
+                        <figcaption><strong>نگار کریمی</strong><span>اصفهان</span></figcaption>
+                    </figure>
+                            </div>
+        </div>
+    </section>
+
+        <section class="section container" id="faq">
+        <div class="section-head reveal">
+            <div>
+                <span class="eyebrow">پرسش‌های متداول</span>
+                <h2>سؤال‌هایی که زیاد از ما می‌پرسن</h2>
+            </div>
+        </div>
+        <div class="faq-list">
+                            <details class="faq-item reveal">
+                    <summary>هزینه و زمان ارسال چقدر است؟</summary>
+                    <p>ارسال به سراسر کشور ۲ تا ۴ روز کاری طول می‌کشد و هزینه‌ی آن ۴۹٬۰۰۰ تومان است؛ برای سفارش‌های بالای ۵۰۰٬۰۰۰ تومان ارسال کاملاً رایگان است.</p>
+                </details>
+                            <details class="faq-item reveal">
+                    <summary>شرایط بازگشت کالا چیست؟</summary>
+                    <p>تا ۷ روز بعد از تحویل، بدون قید و شرط می‌توانید کالا را برگردانید و مبلغ پرداختی به‌طور کامل به حسابتان برمی‌گردد.</p>
+                </details>
+                            <details class="faq-item reveal">
+                    <summary>چه کدهای تخفیفی فعال است؟</summary>
+                    <p>کد NOVA10 برای ۱۰٪ تخفیف همه‌ی سفارش‌ها و کد WELCOME15 برای ۱۵٪ تخفیف خریدهای بالای ۲٬۰۰۰٬۰۰۰ تومان فعال است. گردونه‌ی شانس صفحه‌ی اصلی را هم هر روز می‌توانید بچرخانید.</p>
+                </details>
+                            <details class="faq-item reveal">
+                    <summary>سفارشم را چطور پیگیری کنم؟</summary>
+                    <p>با کد سفارش و شماره موبایل در صفحه‌ی پیگیری سفارش می‌توانید وضعیت سفارش را مرحله‌به‌مرحله ببینید.</p>
+                </details>
+                            <details class="faq-item reveal">
+                    <summary>پرداخت اقساطی دارید؟</summary>
+                    <p>بله؛ مبلغ هر کالا را می‌توانید در ۴ قسط بدون بهره پرداخت کنید. مبلغ هر قسط روی صفحه‌ی کالا نوشته شده است.</p>
+                </details>
+                            <details class="faq-item reveal">
+                    <summary>کالاها ضمانت اصالت دارند؟</summary>
+                    <p>همه‌ی کالاها ضمانت اصالت و سلامت دارند و کالاهای برقی با گارانتی معتبر شرکتی ارسال می‌شوند.</p>
+                </details>
+                    </div>
+        <script type="application/ld+json">
+            {"<?php $__contextArgs = [];\nif (context()->has($__contextArgs[0])) :\nif (isset($value)) { $__contextPrevious[] = $value; }\n$value = context()->get($__contextArgs[0]); ?>":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"هزینه و زمان ارسال چقدر است؟","acceptedAnswer":{"@type":"Answer","text":"ارسال به سراسر کشور ۲ تا ۴ روز کاری طول می‌کشد و هزینه‌ی آن ۴۹٬۰۰۰ تومان است؛ برای سفارش‌های بالای ۵۰۰٬۰۰۰ تومان ارسال کاملاً رایگان است."}},{"@type":"Question","name":"شرایط بازگشت کالا چیست؟","acceptedAnswer":{"@type":"Answer","text":"تا ۷ روز بعد از تحویل، بدون قید و شرط می‌توانید کالا را برگردانید و مبلغ پرداختی به‌طور کامل به حسابتان برمی‌گردد."}},{"@type":"Question","name":"چه کدهای تخفیفی فعال است؟","acceptedAnswer":{"@type":"Answer","text":"کد NOVA10 برای ۱۰٪ تخفیف همه‌ی سفارش‌ها و کد WELCOME15 برای ۱۵٪ تخفیف خریدهای بالای ۲٬۰۰۰٬۰۰۰ تومان فعال است. گردونه‌ی شانس صفحه‌ی اصلی را هم هر روز می‌توانید بچرخانید."}},{"@type":"Question","name":"سفارشم را چطور پیگیری کنم؟","acceptedAnswer":{"@type":"Answer","text":"با کد سفارش و شماره موبایل در صفحه‌ی پیگیری سفارش می‌توانید وضعیت سفارش را مرحله‌به‌مرحله ببینید."}},{"@type":"Question","name":"پرداخت اقساطی دارید؟","acceptedAnswer":{"@type":"Answer","text":"بله؛ مبلغ هر کالا را می‌توانید در ۴ قسط بدون بهره پرداخت کنید. مبلغ هر قسط روی صفحه‌ی کالا نوشته شده است."}},{"@type":"Question","name":"کالاها ضمانت اصالت دارند؟","acceptedAnswer":{"@type":"Answer","text":"همه‌ی کالاها ضمانت اصالت و سلامت دارند و کالاهای برقی با گارانتی معتبر شرکتی ارسال می‌شوند."}}]}
+        </script>
+    </section>
+
+    <section class="container">
+        <div class="newsletter reveal">
+            <div>
+                <h2>از تخفیف‌ها جا نمونی!</h2>
+                <p>عضو خبرنامه‌ی نوا شاپ شو و اولین نفری باش که از جشنواره‌ها باخبر می‌شه.</p>
+            </div>
+            <form class="newsletter-form" action="./shop.html" method="get">
+                <input type="email" name="newsletter_email" placeholder="نشانی ایمیل شما" aria-label="نشانی ایمیل" required>
+                <button class="btn btn-primary" type="submit">عضویت</button>
+            </form>
+        </div>
+    </section>
+    </main>
+
+    <footer class="site-footer">
+    <div class="container footer-grid">
+        <div>
+            <a class="logo logo-light" href="./index.html">
+                <span class="logo-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
+                </span>
+                نوا<span>شاپ</span>
+            </a>
+            <p>فروشگاه اینترنتی کالای دیجیتال، مد و سبک زندگی؛ با ضمانت اصالت کالا، ارسال سریع و هفت روز مهلت بازگشت.</p>
+        </div>
+        <nav aria-label="دسترسی سریع">
+            <h3>دسترسی سریع</h3>
+            <a href="./shop.html">همه‌ی کالاها</a>
+            <a href="./shop.html?only_discount=1">پیشنهادهای شگفت‌انگیز</a>
+            <a href="./cart.html">سبد خرید</a>
+            <a href="./wishlist.html">علاقه‌مندی‌ها</a>
+        </nav>
+        <nav aria-label="خدمات مشتریان">
+            <h3>خدمات مشتریان</h3>
+            <a href="./track-order.html">پیگیری سفارش</a>
+            <a href="./index.html#faq">شرایط بازگشت کالا</a>
+            <a href="./index.html#faq">پرسش‌های متداول</a>
+            <a href="#">حریم خصوصی</a>
+        </nav>
+        <div>
+            <h3>تماس با ما</h3>
+            <p>تهران، خیابان ولیعصر، مرکز خرید نوا، طبقه‌ی دوم</p>
+            <p dir="ltr" class="ltr-text">021 - 9100 2020</p>
+            <p>support@novashop.example</p>
+        </div>
+    </div>
+    <div class="container footer-bottom">
+        <span>© ۲۰۲۶ نوا شاپ — تمامی حقوق محفوظ است.</span>
+        <span>ساخته‌شده با لاراول</span>
+    </div>
+</footer>
+
+        
+        <div class="modal-backdrop" id="quickViewModal" hidden>
+    <div class="modal-card quick-view-card" role="dialog" aria-modal="true" aria-labelledby="quickViewName">
+        <button type="button" class="modal-close" data-close-modal aria-label="بستن">×</button>
+        <div class="quick-view-grid">
+            <div class="quick-view-media">
+                <img id="quickViewImage" src="" alt="">
+                <span class="discount-badge" id="quickViewDiscount" hidden></span>
+            </div>
+            <div class="quick-view-info">
+                <span class="product-category" id="quickViewCategory"></span>
+                <h3 id="quickViewName">مشاهده‌ی سریع</h3>
+                <div class="product-meta">
+                    <span class="rating">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+                        <span id="quickViewRating"></span>
+                    </span>
+                    <span id="quickViewSales"></span>
+                </div>
+                <p class="quick-view-desc" id="quickViewDesc"></p>
+                <div class="product-price">
+                    <del id="quickViewOldPrice" hidden></del>
+                    <strong id="quickViewPrice"></strong>
+                </div>
+                <p class="stock-ok" id="quickViewStock"></p>
+                <form class="add-to-cart-form" id="quickViewForm" action="" method="post">
+                    <input type="hidden" name="_token" value="CcWJwViuNNF6mGCzAcxve4N13NmpuQvqUTOyR3Xr" autocomplete="off">                    <div class="qty-stepper" data-stepper>
+                        <button type="button" data-step="-1" aria-label="کم کردن تعداد">−</button>
+                        <input type="number" name="quantity" id="quickViewQty" value="1" min="1" aria-label="تعداد">
+                        <button type="button" data-step="1" aria-label="زیاد کردن تعداد">+</button>
+                    </div>
+                    <button class="btn btn-primary" type="submit" id="quickViewAddBtn">افزودن به سبد خرید</button>
+                </form>
+                <a class="text-link" id="quickViewLink" href="#">مشاهده‌ی جزئیات کامل کالا ←</a>
+            </div>
+        </div>
+    </div>
+</div>
+    <div class="support-chat" id="supportChat" data-support-endpoint="./support/ask"
+     data-rate-endpoint="./support/rate">
+    <button type="button" class="support-chat-toggle" id="supportChatToggle"
+            aria-label="چت پشتیبانی" aria-expanded="false" aria-controls="supportChatWindow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>پشتیبانی</span>
+        <span class="support-unread-badge" id="supportUnreadBadge" hidden aria-label="یک پیام خوانده‌نشده">۱</span>
+    </button>
+
+    <section class="support-chat-window" id="supportChatWindow" hidden
+             role="dialog" aria-label="پنجره‌ی چت پشتیبانی نوا شاپ">
+        <header class="support-chat-head">
+            <span class="support-avatar" aria-hidden="true">ن</span>
+            <div class="support-head-info">
+                <strong>پشتیبانی نوا شاپ</strong>
+                <small class="support-status">
+                    <span class="support-status-dot" aria-hidden="true"></span>
+                    آنلاین — دستیار قانون‌محور، پاسخ فوری
+                </small>
+            </div>
+            <div class="support-head-actions">
+                <button type="button" id="supportChatClear" aria-label="پاک کردن گفت‌وگو" title="پاک کردن گفت‌وگو">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m1 0-1 14H8L7 6m4 5v6m4-6v6"/></svg>
+                </button>
+                <button type="button" id="supportChatClose" aria-label="بستن چت" title="بستن چت">×</button>
+            </div>
+        </header>
+
+        <div class="support-chat-messages" id="supportChatMessages" role="log" aria-live="polite"
+             aria-relevant="additions" aria-label="پیام‌های گفت‌وگو"></div>
+        <div class="chat-sr-only" id="supportChatLive" role="status" aria-live="polite"></div>
+
+        <div class="support-quick" id="supportQuick" aria-label="پیشنهادهای سریع"></div>
+
+        <form class="support-chat-form" id="supportChatForm">
+            <input type="text" id="supportChatInput" maxlength="500"
+                   placeholder="پیامت رو بنویس… مثلاً: یه هدفون زیر ۵ میلیون"
+                   aria-label="پیام شما" aria-describedby="supportChatCounter" autocomplete="off">
+            <span class="chat-counter" id="supportChatCounter" hidden aria-hidden="true"></span>
+            <button type="submit" id="supportChatSend" aria-label="ارسال پیام">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
+            </button>
+        </form>
+    </section>
+</div>
+
+    <button class="back-to-top" id="backToTop" type="button" aria-label="بازگشت به بالای صفحه">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-7 7 7-7 7 7"/></svg>
+    </button>
+
+    <script src="./js/app.js" defer></script>
+<script src="./demo-bot.js" defer></script></body>
+</html>

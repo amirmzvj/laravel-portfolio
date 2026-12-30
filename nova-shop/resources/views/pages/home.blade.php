@@ -13,6 +13,12 @@
                     <a class="btn btn-primary btn-lg" href="{{ route('shop.index') }}">شروع خرید</a>
                     <a class="btn btn-ghost btn-lg" href="{{ route('shop.index', ['only_discount' => 1]) }}">پیشنهادهای شگفت‌انگیز</a>
                 </div>
+                <div class="trending-searches">
+                    <span>جستجوهای پرطرفدار:</span>
+                    @foreach (['هدفون', 'ساعت هوشمند', 'ایربادز', 'عطر', 'کفش رانینگ'] as $term)
+                        <a href="{{ route('shop.index', ['q' => $term]) }}">{{ $term }}</a>
+                    @endforeach
+                </div>
                 <ul class="hero-stats">
                     <li><strong>{{ \App\Support\Fa::digits('۱۲۰') }}+</strong><span>هزار مشتری</span></li>
                     <li><strong>{{ \App\Support\Fa::rating(4.8) }}</strong><span>امتیاز رضایت</span></li>
@@ -179,6 +185,44 @@
                 @endforeach
             </div>
         </div>
+    </section>
+
+    @php
+        $faqs = [
+            ['هزینه و زمان ارسال چقدر است؟', 'ارسال به سراسر کشور ۲ تا ۴ روز کاری طول می‌کشد و هزینه‌ی آن ۴۹٬۰۰۰ تومان است؛ برای سفارش‌های بالای ۵۰۰٬۰۰۰ تومان ارسال کاملاً رایگان است.'],
+            ['شرایط بازگشت کالا چیست؟', 'تا ۷ روز بعد از تحویل، بدون قید و شرط می‌توانید کالا را برگردانید و مبلغ پرداختی به‌طور کامل به حسابتان برمی‌گردد.'],
+            ['چه کدهای تخفیفی فعال است؟', 'کد NOVA10 برای ۱۰٪ تخفیف همه‌ی سفارش‌ها و کد WELCOME15 برای ۱۵٪ تخفیف خریدهای بالای ۲٬۰۰۰٬۰۰۰ تومان فعال است. گردونه‌ی شانس صفحه‌ی اصلی را هم هر روز می‌توانید بچرخانید.'],
+            ['سفارشم را چطور پیگیری کنم؟', 'با کد سفارش و شماره موبایل در صفحه‌ی پیگیری سفارش می‌توانید وضعیت سفارش را مرحله‌به‌مرحله ببینید.'],
+            ['پرداخت اقساطی دارید؟', 'بله؛ مبلغ هر کالا را می‌توانید در ۴ قسط بدون بهره پرداخت کنید. مبلغ هر قسط روی صفحه‌ی کالا نوشته شده است.'],
+            ['کالاها ضمانت اصالت دارند؟', 'همه‌ی کالاها ضمانت اصالت و سلامت دارند و کالاهای برقی با گارانتی معتبر شرکتی ارسال می‌شوند.'],
+        ];
+    @endphp
+    <section class="section container" id="faq">
+        <div class="section-head reveal">
+            <div>
+                <span class="eyebrow">پرسش‌های متداول</span>
+                <h2>سؤال‌هایی که زیاد از ما می‌پرسن</h2>
+            </div>
+        </div>
+        <div class="faq-list">
+            @foreach ($faqs as [$question, $answer])
+                <details class="faq-item reveal">
+                    <summary>{{ $question }}</summary>
+                    <p>{{ $answer }}</p>
+                </details>
+            @endforeach
+        </div>
+        <script type="application/ld+json">
+            {!! json_encode([
+                '@context' => 'https://schema.org',
+                '@type' => 'FAQPage',
+                'mainEntity' => collect($faqs)->map(fn ($faq) => [
+                    '@type' => 'Question',
+                    'name' => $faq[0],
+                    'acceptedAnswer' => ['@type' => 'Answer', 'text' => $faq[1]],
+                ])->all(),
+            ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
+        </script>
     </section>
 
     <section class="container">

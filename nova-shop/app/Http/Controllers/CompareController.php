@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Product;
 use App\Support\Compare;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class CompareController extends Controller
@@ -14,9 +16,17 @@ class CompareController extends Controller
         return view('compare.index', ['products' => Compare::products()]);
     }
 
-    public function toggle(Product $product): RedirectResponse
+    public function toggle(Request $request, Product $product): RedirectResponse|JsonResponse
     {
         $result = Compare::toggle($product->id);
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'ok' => $result['ok'],
+                'active' => Compare::contains($product->id),
+                'message' => $result['message'],
+            ]);
+        }
 
         return back()->with($result['ok'] ? 'success' : 'error', $result['message']);
     }

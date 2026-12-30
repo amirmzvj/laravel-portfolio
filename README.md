@@ -1,11 +1,19 @@
 # نمونه‌کارهای لاراول — Laravel Portfolio
 
-دو وب‌سایت کامل فارسی و راست‌چین ساخته‌شده با **Laravel 13 (PHP 8.3)**، Blade، جاوااسکریپت وانیلا و SQLite؛ بدون هیچ CDN یا منبع خارجی (فونت وزیرمتن و تصاویر داخل خود پروژه‌ها هستند و سایت‌ها آفلاین هم کار می‌کنند). برای هر پروژه تست‌های Feature نوشته شده و در مجموع **۴۷ تست** پاس می‌شوند.
+دو وب‌سایت کامل فارسی و راست‌چین ساخته‌شده با **Laravel 13 (PHP 8.3)**، Blade، جاوااسکریپت وانیلا و SQLite؛ بدون هیچ CDN یا منبع خارجی (فونت وزیرمتن و تصاویر داخل خود پروژه‌ها هستند و سایت‌ها آفلاین هم کار می‌کنند). برای هر پروژه تست‌های Feature نوشته شده و در مجموع **۱۳۴ تست** پاس می‌شوند.
 
 | پروژه | توضیح | تست |
 | --- | --- | --- |
-| [آریا استیت](aria-estate/) | سامانه‌ی املاک لوکس تبریز و تهران با طراحی تیره و طلایی | ۲۳ تست |
-| [نوا شاپ](nova-shop/) | فروشگاه اینترنتی مدرن با سبد خرید، کد تخفیف و پیگیری سفارش | ۲۴ تست |
+| [آریا استیت](aria-estate/) | سامانه‌ی املاک لوکس تبریز و تهران با طراحی تیره و طلایی | ۶۶ تست |
+| [نوا شاپ](nova-shop/) | فروشگاه اینترنتی مدرن با سبد خرید، کد تخفیف و پیگیری سفارش | ۶۸ تست |
+
+## دموهای زنده (GitHub Pages)
+
+- [فهرست دموها](https://amirmzvj.github.io/laravel-portfolio/)
+- [آریا استیت](https://amirmzvj.github.io/laravel-portfolio/aria-estate/)
+- [نوا شاپ](https://amirmzvj.github.io/laravel-portfolio/nova-shop/)
+
+دموها نسخه‌ی استاتیک‌اند (خروجی در `docs/` با `scripts/export-static-demo.py`): بات پشتیبانی در دمو سمت‌کاربر با داده‌های نمونه پاسخ می‌دهد و عملیات سروری (ثبت سفارش، رزرو بازدید و…) در دمو ثبت نمی‌شوند.
 
 ---
 
@@ -81,8 +89,8 @@ php artisan serve --port=8001
 ## تست‌ها
 
 ```bash
-cd aria-estate && php artisan test   # 23 tests
-cd nova-shop && php artisan test     # 24 tests
+cd aria-estate && php artisan test   # 66 tests
+cd nova-shop && php artisan test     # 68 tests
 ```
 
 تست‌های هر دو پروژه در GitHub Actions هم به‌صورت خودکار اجرا می‌شوند.
@@ -95,4 +103,4 @@ cd nova-shop && php artisan test     # 24 tests
 
 ---
 
-*Two production-style Persian (RTL) web applications built with Laravel 13: a luxury real-estate platform (property search, compare, favorites, mortgage calculator, price estimator, visit booking) and an e-commerce shop (AJAX cart, coupons, reviews, live search, order tracking). 47 feature tests, fully offline assets, no CDN.*
+*Two production-style Persian (RTL) web applications built with Laravel 13: a luxury real-estate platform (property search, compare, favorites, mortgage calculator, price estimator, visit booking) and an e-commerce shop (AJAX cart, coupons, reviews, live search, order tracking). 82 feature tests, fully offline assets, no CDN.*

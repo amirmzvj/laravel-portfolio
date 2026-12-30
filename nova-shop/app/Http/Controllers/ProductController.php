@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\OrderItem;
 use App\Models\Product;
 use App\Support\Fa;
 use App\Support\RecentlyViewed;
@@ -28,9 +29,42 @@ class ProductController extends Controller
             ->take(4)
             ->get();
 
+        // Rating distribution (5..1 stars) from the real reviews.
+        $ratingDistribution = collect(range(5, 1))->mapWithKeys(fn (int $stars) => [
+            $stars => $product->reviews->where('rating', $stars)->count(),
+        ]);
+
+        // «خریداران این کالا این‌ها را هم خریده‌اند»: products bought in the
+        // same orders; falls back to best sellers from other categories.
+        $coPurchasedIds = OrderItem::query()
+            ->whereIn('order_id', OrderItem::where('product_id', $product->id)->select('order_id'))
+            ->where('product_id', '!=', $product->id)
+            ->selectRaw('product_id, COUNT(*) as bought_together')
+            ->groupBy('product_id')
+            ->orderByDesc('bought_together')
+            ->take(4)
+            ->pluck('product_id');
+
+        $bundle = Product::with('category')->whereIn('id', $coPurchasedIds)->get()
+            ->sortBy(fn (Product $item) => $coPurchasedIds->search($item->id))->values();
+
+        if ($bundle->isEmpty()) {
+            $bundle = Product::with('category')
+                ->where('category_id', '!=', $product->category_id)
+                ->where('stock', '>', 0)
+                ->orderByDesc('sales_count')
+                ->take(4)
+                ->get();
+        }
+
         return view('products.show', [
             'product' => $product,
             'related' => $related,
+            'bundle' => $bundle,
+            'ratingDistribution' => $ratingDistribution,
+            'deliveryFrom' => now()->addDays(2),
+            'deliveryTo' => now()->addDays(4),
+            'installment' => (int) ceil($product->price / 4),
             'recentlyViewed' => RecentlyViewed::products(excludeId: $product->id),
         ]);
     }

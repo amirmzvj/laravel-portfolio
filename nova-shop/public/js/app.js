@@ -413,70 +413,479 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // ---- Support chat (rule-based demo bot) ----
+    // ---- Support chat (server-side bot: POST /support/ask) ----
+    const chatRoot = document.getElementById('supportChat');
     const chatToggle = document.getElementById('supportChatToggle');
     const chatWindow = document.getElementById('supportChatWindow');
-    if (chatToggle && chatWindow) {
-        const messages = document.getElementById('supportChatMessages');
+    if (chatRoot && chatToggle && chatWindow) {
+        const messagesEl = document.getElementById('supportChatMessages');
+        const quickEl = document.getElementById('supportQuick');
         const input = document.getElementById('supportChatInput');
-        let greeted = false;
+        const sendBtn = document.getElementById('supportChatSend');
+        const badge = document.getElementById('supportUnreadBadge');
+        const endpoint = chatRoot.dataset.supportEndpoint;
+        const rateEndpoint = chatRoot.dataset.rateEndpoint;
+        const liveEl = document.getElementById('supportChatLive');
+        const counterEl = document.getElementById('supportChatCounter');
+        const csrf = document.querySelector('meta[name="csrf-token"]')?.content || '';
+        const STORAGE_KEY = 'nova-support-chat-v1';
+        const GREETING = 'سلام! 👋 من دستیار قانون‌محور پشتیبانی نوا شاپم (هوش مصنوعی مولد نیستم). می‌تونم برات کالا پیدا کنم — مثلاً بگو «یه هدفون زیر ۵ میلیون می‌خوام» — یا درباره‌ی ارسال، کد تخفیف، بازگشت کالا و پیگیری سفارش راهنماییت کنم.';
+        const DEFAULT_SUGGESTIONS = ['تخفیف‌دارها رو نشون بده', 'پرفروش‌ترین‌ها چیا هستن؟', 'کد تخفیف دارید؟', 'هزینه‌ی ارسال چقدره؟'];
 
-        const addMessage = (text, who = 'bot', isHtml = false) => {
+        let history = [];       // [{role, text, time, cards?}]
+        let filters = null;     // parsed search filters echoed back to the bot
+        let suggestions = DEFAULT_SUGGESTIONS;
+        let stage = 'start';    // conversation stage from the bot (smart chips)
+        let pending = false;
+
+        const nowTime = () => new Date().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
+        const scrollDown = (smooth = false) => {
+            messagesEl.scrollTo({
+                top: messagesEl.scrollHeight,
+                behavior: smooth && !reducedMotion ? 'smooth' : 'auto',
+            });
+        };
+
+        const persist = () => {
+            try {
+                sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ history, filters, suggestions, stage }));
+            } catch (error) { /* storage unavailable: chat still works */ }
+        };
+
+        // Dark mode synced with the page theme (html.dark / data-theme)
+        // and, when the page has no explicit theme, the OS preference.
+        const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        const syncChatTheme = () => {
+            const root = document.documentElement;
+            const explicit = root.dataset.theme
+                || (root.classList.contains('dark') ? 'dark' : null)
+                || (root.classList.contains('light') ? 'light' : null);
+            chatRoot.classList.toggle('is-dark', explicit ? explicit === 'dark' : darkQuery.matches);
+        };
+        syncChatTheme();
+        darkQuery.addEventListener?.('change', syncChatTheme);
+        new MutationObserver(syncChatTheme).observe(document.documentElement, {
+            attributes: true, attributeFilter: ['class', 'data-theme'],
+        });
+
+        const announce = (text) => { if (liveEl) liveEl.textContent = text; };
+
+        const renderActions = (card) => {
+            const row = document.createElement('div');
+            row.className = 'chat-card-actions';
+            (card.actions || []).forEach((action) => {
+                if (action.method === 'POST') {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'chat-action-btn';
+                    btn.textContent = action.label;
+                    btn.setAttribute('aria-label', action.label + (card.title ? ' — ' + card.title : ''));
+                    btn.setAttribute('aria-pressed', 'false');
+                    btn.addEventListener('click', async () => {
+                        btn.disabled = true;
+                        try {
+                            const response = await fetch(action.url, {
+                                method: 'POST',
+                                headers: {
+                                    Accept: 'application/json',
+                                    'X-CSRF-TOKEN': csrf,
+                                    'X-Requested-With': 'XMLHttpRequest',
+                                },
+                            });
+                            const data = await response.json();
+                            btn.classList.toggle('is-active', !!data.active || action.kind === 'add_to_cart' && data.ok !== false);
+                            btn.setAttribute('aria-pressed', data.active ? 'true' : 'false');
+                            btn.textContent = action.label + ((data.active || (action.kind === 'add_to_cart' && data.ok !== false)) ? ' ✓' : '');
+                            announce(data.message || '');
+                            if (data.cart_count_fa) {
+                                document.querySelectorAll('[data-cart-count]').forEach((el) => {
+                                    el.textContent = data.cart_count_fa;
+                                });
+                            }
+                        } catch (error) {
+                            announce('انجام نشد؛ دوباره تلاش کن.');
+                        } finally {
+                            btn.disabled = false;
+                        }
+                    });
+                    row.appendChild(btn);
+                } else if (action.kind !== 'view') {
+                    const link = document.createElement('a');
+                    link.className = 'chat-action-btn' + (action.disabled ? ' is-disabled' : '');
+                    link.href = action.url;
+                    link.textContent = action.label;
+                    if (action.disabled) link.setAttribute('aria-disabled', 'true');
+                    link.setAttribute('aria-label', action.label + (card.title ? ' — ' + card.title : ''));
+                    row.appendChild(link);
+                }
+            });
+            return row;
+        };
+
+        const renderRating = (message) => {
+            const row = document.createElement('div');
+            row.className = 'chat-rating';
+            row.setAttribute('role', 'group');
+            row.setAttribute('aria-label', 'ارزیابی کیفیت پاسخ‌گویی');
+            const label = document.createElement('span');
+            label.textContent = 'پاسخ‌گویی‌ام چطور بود؟';
+            row.appendChild(label);
+            [['up', '👍', 'خوب بود'], ['down', '👎', 'خوب نبود']].forEach(([value, emoji, aria]) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'chat-rating-btn';
+                btn.textContent = emoji;
+                btn.setAttribute('aria-label', aria);
+                btn.addEventListener('click', () => {
+                    message.rated = value;
+                    persist();
+                    row.innerHTML = '';
+                    const thanks = document.createElement('span');
+                    thanks.textContent = 'ممنون از بازخوردت! ' + emoji;
+                    row.appendChild(thanks);
+                    announce('بازخوردت ثبت شد.');
+                    if (rateEndpoint) {
+                        fetch(rateEndpoint, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                Accept: 'application/json',
+                                'X-CSRF-TOKEN': csrf,
+                                'X-Requested-With': 'XMLHttpRequest',
+                            },
+                            body: JSON.stringify({ rating: value, intent: message.intent || null }),
+                        }).catch(() => { /* rating is best-effort */ });
+                    }
+                });
+                row.appendChild(btn);
+            });
+            return row;
+        };
+
+        const renderCards = (cards) => {
+            const wrap = document.createElement('div');
+            wrap.className = 'chat-cards';
+            cards.forEach((card) => {
+                const cardWrap = document.createElement('div');
+                cardWrap.className = 'chat-card-wrap';
+                const link = document.createElement('a');
+                link.className = 'chat-card';
+                link.href = card.url || '#';
+
+                if (card.image) {
+                    const img = document.createElement('img');
+                    img.src = card.image;
+                    img.alt = '';
+                    img.loading = 'lazy';
+                    link.appendChild(img);
+                }
+                const body = document.createElement('span');
+                body.className = 'chat-card-body';
+
+                const title = document.createElement('strong');
+                title.textContent = card.title || '';
+                body.appendChild(title);
+
+                if (card.subtitle) {
+                    const subtitle = document.createElement('small');
+                    subtitle.textContent = card.subtitle;
+                    body.appendChild(subtitle);
+                }
+
+                const priceRow = document.createElement('span');
+                priceRow.className = 'chat-card-price';
+                if (card.old_price) {
+                    const old = document.createElement('del');
+                    old.textContent = card.old_price;
+                    priceRow.appendChild(old);
+                }
+                const price = document.createElement('b');
+                price.textContent = card.price || '';
+                priceRow.appendChild(price);
+                if (card.discount_percent) {
+                    const off = document.createElement('em');
+                    off.textContent = faDigits(card.discount_percent) + '٪ تخفیف';
+                    priceRow.appendChild(off);
+                }
+                body.appendChild(priceRow);
+                link.appendChild(body);
+                cardWrap.appendChild(link);
+                if (card.actions && card.actions.length) {
+                    cardWrap.appendChild(renderActions(card));
+                }
+                wrap.appendChild(cardWrap);
+            });
+            return wrap;
+        };
+
+        const renderMessage = (message, animate = false) => {
+            const row = document.createElement('div');
+            row.className = 'chat-row ' + message.role + (animate && !reducedMotion ? ' chat-row-enter' : '');
+
             const bubble = document.createElement('div');
-            bubble.className = 'chat-msg ' + who;
-            if (isHtml) bubble.innerHTML = text; else bubble.textContent = text;
-            messages.appendChild(bubble);
-            messages.scrollTop = messages.scrollHeight;
-            return bubble;
+            bubble.className = 'chat-msg ' + message.role;
+            bubble.textContent = message.text;
+            row.appendChild(bubble);
+
+            if (message.cards && message.cards.length) {
+                row.appendChild(renderCards(message.cards));
+            }
+
+            if (message.actions && message.actions.length) {
+                row.appendChild(renderActions({ title: '', actions: message.actions }));
+            }
+
+            if (message.links && message.links.length) {
+                const links = document.createElement('div');
+                links.className = 'chat-links';
+                message.links.forEach((item) => {
+                    const chip = document.createElement('a');
+                    chip.className = 'chat-link-chip';
+                    chip.href = item.url;
+                    chip.textContent = item.label;
+                    links.appendChild(chip);
+                });
+                row.appendChild(links);
+            }
+
+            if (message.askRating && !message.rated) {
+                row.appendChild(renderRating(message));
+            }
+
+            const time = document.createElement('small');
+            time.className = 'chat-time';
+            time.textContent = message.time || '';
+            if (message.role === 'user') {
+                const seen = document.createElement('span');
+                seen.className = 'chat-seen' + (message.seen ? ' is-seen' : '');
+                seen.textContent = message.seen ? ' ✓✓ دیده شد' : ' ✓ ارسال شد';
+                seen.setAttribute('aria-label', message.seen ? 'پیام دیده شد' : 'پیام ارسال شد');
+                time.appendChild(seen);
+            }
+            row.appendChild(time);
+
+            messagesEl.appendChild(row);
+            scrollDown();
+            return row;
         };
 
-        const replyFor = (text) => {
-            const t = text.replace(/[ي]/g, 'ی').replace(/[ك]/g, 'ک');
-            if (/(سلام|درود|وقت بخیر)/.test(t)) return 'سلام! خوش اومدی به نوا شاپ 🌟 چطور می‌تونم کمکت کنم؟';
-            if (/(ارسال|پست|تحویل|چند روز)/.test(t)) return 'ارسال به سراسر کشور انجام می‌شه و معمولاً ۲ تا ۴ روز کاری طول می‌کشه. برای سفارش‌های بالای ۵۰۰ هزار تومان ارسال رایگانه.';
-            if (/(بازگشت|مرجوع|برگردون|پس دادن)/.test(t)) return 'تا ۷ روز بعد از تحویل، بدون قید و شرط می‌تونی کالا رو برگردونی و مبلغت کامل برگشت داده می‌شه.';
-            if (/(تخفیف|کد|کوپن|گردونه)/.test(t)) return 'دو کد تخفیف داریم: <b dir="ltr">NOVA10</b> برای ۱۰٪ تخفیف و <b dir="ltr">WELCOME15</b> برای ۱۵٪ تخفیف خرید بالای ۲ میلیون تومان. گردونه‌ی شانس صفحه‌ی اصلی رو هم امتحان کن!';
-            if (/(پیگیری|سفارش|کجاست|وضعیت)/.test(t)) return 'برای پیگیری سفارش کافیه کد سفارش و شماره موبایلت رو <a href="/track-order">اینجا</a> وارد کنی تا وضعیتش رو ببینی.';
-            if (/(پرداخت|کارت|آنلاین|درگاه)/.test(t)) return 'پرداخت به‌صورت آنلاین و امن انجام می‌شه؛ بعد از ثبت سفارش کد سفارشت رو نگه دار.';
-            if (/(موجود|انبار|تموم)/.test(t)) return 'موجودی هر کالا روی صفحه‌ی خودش نوشته شده؛ اگه کالایی ناموجود بود، کالاهای مرتبط رو پایین همون صفحه ببین.';
-            if (/(قیمت|ارزان|گران)/.test(t)) return 'قیمت‌ها به‌روزن و روی کالاهای تخفیف‌دار درصد تخفیف مشخصه. توی <a href="/shop">فروشگاه</a> می‌تونی بر اساس قیمت فیلتر و مرتب کنی.';
-            if (/(ممنون|مرسی|تشکر)/.test(t)) return 'خواهش می‌کنم! خرید خوبی داشته باشی 🛍️';
-            return 'سؤالت رو گرفتم؛ برای راهنمایی دقیق‌تر یکی از گزینه‌های بالا رو انتخاب کن یا درباره‌ی ارسال، بازگشت، کد تخفیف و پیگیری سفارش ازم بپرس.';
+        const renderSuggestions = () => {
+            quickEl.innerHTML = '';
+            quickEl.dataset.stage = stage;
+            suggestions.forEach((text, index) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = text;
+                btn.style.setProperty('--chip-i', index);
+                if (!reducedMotion) btn.classList.add('chat-chip-enter');
+                btn.addEventListener('click', () => ask(text));
+                btn.addEventListener('keydown', (event) => {
+                    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+                    event.preventDefault();
+                    const chips = Array.from(quickEl.querySelectorAll('button'));
+                    const index = chips.indexOf(btn);
+                    const next = event.key === 'ArrowLeft'
+                        ? chips[(index + 1) % chips.length]
+                        : chips[(index - 1 + chips.length) % chips.length];
+                    if (next) next.focus();
+                });
+                quickEl.appendChild(btn);
+            });
         };
 
-        const ask = (text) => {
-            const clean = text.trim();
-            if (!clean) return;
-            addMessage(clean, 'user');
-            const typing = addMessage('<span class="chat-typing"><span></span><span></span><span></span></span>', 'bot', true);
-            setTimeout(() => {
+        const addMessage = (role, text, cards, extra = {}) => {
+            const message = { role, text, time: nowTime(), cards: cards || [], ...extra };
+            history.push(message);
+            history = history.slice(-60);
+            renderMessage(message, true);
+            scrollDown(true);
+            persist();
+            return message;
+        };
+
+        const showTyping = () => {
+            const row = document.createElement('div');
+            row.className = 'chat-row bot';
+            row.setAttribute('role', 'status');
+            row.setAttribute('aria-label', 'پشتیبانی در حال نوشتن است');
+            const bubble = document.createElement('div');
+            bubble.className = 'chat-msg bot chat-typing-bubble';
+            bubble.innerHTML = '<span class="chat-typing"><span></span><span></span><span></span></span>';
+            row.appendChild(bubble);
+            messagesEl.appendChild(row);
+            scrollDown();
+            return row;
+        };
+
+        const ask = async (rawText) => {
+            const text = (rawText || '').trim();
+            if (!text || pending) return;
+            pending = true;
+            if (sendBtn) sendBtn.disabled = true;
+            const chatHistory = history
+                .filter((m) => m.role === 'user')
+                .map((m) => m.text)
+                .slice(-6);
+            const userMessage = addMessage('user', text, [], { seen: false });
+            const userRow = messagesEl.lastElementChild;
+            const typing = showTyping();
+            const startedAt = Date.now();
+
+            try {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 15000);
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Accept: 'application/json',
+                        'X-CSRF-TOKEN': csrf,
+                        'X-Requested-With': 'XMLHttpRequest',
+                    },
+                    body: JSON.stringify({ message: text, filters, history: chatHistory }),
+                    signal: controller.signal,
+                });
+                clearTimeout(timer);
+                if (!response.ok) throw new Error('support bot request failed');
+                const data = await response.json();
+
+                // Keep the typing indicator briefly so replies feel natural.
+                const wait = reducedMotion ? 0 : Math.max(0, 450 - (Date.now() - startedAt));
+                if (wait) await new Promise((resolve) => setTimeout(resolve, wait));
+
+                filters = data.filters || null;
+                if (Array.isArray(data.suggestions) && data.suggestions.length) {
+                    suggestions = data.suggestions;
+                }
+                if (data.stage) stage = data.stage;
+                if (data.cart_count_fa) {
+                    document.querySelectorAll('[data-cart-count]').forEach((el) => {
+                        el.textContent = data.cart_count_fa;
+                    });
+                }
                 typing.remove();
-                addMessage(replyFor(clean), 'bot', true);
-            }, reducedMotion ? 150 : 850);
+                userMessage.seen = true;
+                const seenEl = userRow ? userRow.querySelector('.chat-seen') : null;
+                if (seenEl) {
+                    seenEl.className = 'chat-seen is-seen';
+                    seenEl.textContent = ' ✓✓ دیده شد';
+                }
+                addMessage('bot', data.reply || 'پاسخی دریافت نشد؛ دوباره تلاش کن.', data.cards || [], {
+                    links: data.links || [],
+                    actions: data.actions || [],
+                    askRating: !!data.ask_rating,
+                    intent: data.intent || null,
+                });
+                renderSuggestions();
+                persist();
+            } catch (error) {
+                typing.remove();
+                addMessage('bot', 'ببخشید، ارتباطم با سرور قطع شد. 😔 اینترنتت رو بررسی کن و دوباره بفرست؛ یا با پشتیبانی انسانی با شماره‌ی ۰۲۱-۹۱۰۰۲۰۲۰ در تماس باش.');
+                suggestions = ['تخفیف‌دارها رو نشون بده', 'هزینه‌ی ارسال چقدره؟'];
+                renderSuggestions();
+                persist();
+            } finally {
+                pending = false;
+                if (sendBtn) sendBtn.disabled = false;
+                input.focus();
+            }
+        };
+
+        const setUnread = (show) => {
+            if (!badge) return;
+            badge.hidden = !show;
+            chatToggle.classList.toggle('has-unread', show);
         };
 
         const openChat = () => {
             chatWindow.hidden = false;
-            chatToggle.setAttribute('aria-expanded', 'true');
-            if (!greeted) {
-                greeted = true;
-                addMessage('سلام! من دستیار پشتیبانی نوا شاپم. درباره‌ی ارسال، بازگشت کالا، کد تخفیف یا پیگیری سفارش ازم بپرس.');
+            chatWindow.classList.remove('chat-window-enter');
+            if (!reducedMotion) {
+                // Restart the open animation on every open.
+                void chatWindow.offsetWidth;
+                chatWindow.classList.add('chat-window-enter');
             }
+            chatToggle.setAttribute('aria-expanded', 'true');
+            setUnread(false);
+            scrollDown();
             input.focus();
         };
         const closeChat = () => {
             chatWindow.hidden = true;
             chatToggle.setAttribute('aria-expanded', 'false');
+            chatToggle.focus();
         };
+
         chatToggle.addEventListener('click', () => chatWindow.hidden ? openChat() : closeChat());
         document.getElementById('supportChatClose')?.addEventListener('click', closeChat);
-        document.querySelectorAll('[data-chat-q]').forEach((btn) =>
-            btn.addEventListener('click', () => ask(btn.dataset.chatQ)));
+        document.addEventListener('keydown', (event) => {
+            if (chatWindow.hidden) return;
+            if (event.key === 'Escape') closeChat();
+            if (event.key === 'Tab') {
+                const focusable = Array.from(chatWindow.querySelectorAll(
+                    'button:not([disabled]), a[href], input:not([disabled])'
+                )).filter((el) => el.offsetParent !== null);
+                if (!focusable.length) return;
+                const first = focusable[0];
+                const last = focusable[focusable.length - 1];
+                if (event.shiftKey && document.activeElement === first) {
+                    event.preventDefault();
+                    last.focus();
+                } else if (!event.shiftKey && document.activeElement === last) {
+                    event.preventDefault();
+                    first.focus();
+                }
+            }
+        });
+        input.addEventListener('input', () => {
+            const length = input.value.length;
+            if (counterEl) {
+                counterEl.hidden = length < 400;
+                counterEl.textContent = length.toLocaleString('fa-IR') + ' از ۵۰۰';
+            }
+        });
+        document.getElementById('supportChatClear')?.addEventListener('click', () => {
+            history = [];
+            filters = null;
+            suggestions = DEFAULT_SUGGESTIONS;
+            stage = 'start';
+            messagesEl.innerHTML = '';
+            try { sessionStorage.removeItem(STORAGE_KEY); } catch (error) { /* noop */ }
+            addMessage('bot', GREETING);
+            renderSuggestions();
+            input.focus();
+        });
         document.getElementById('supportChatForm')?.addEventListener('submit', (event) => {
             event.preventDefault();
-            ask(input.value);
+            const text = input.value;
             input.value = '';
+            ask(text);
         });
+
+        // Restore this session's conversation, or greet with an unread badge.
+        let restored = false;
+        try {
+            const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || 'null');
+            if (saved && Array.isArray(saved.history) && saved.history.length) {
+                history = saved.history;
+                filters = saved.filters || null;
+                if (Array.isArray(saved.suggestions) && saved.suggestions.length) {
+                    suggestions = saved.suggestions;
+                }
+                if (saved.stage) stage = saved.stage;
+                history.forEach((message) => renderMessage(message));
+                restored = true;
+            }
+        } catch (error) { /* corrupted storage: start fresh */ }
+
+        if (!restored) {
+            addMessage('bot', GREETING);
+            setUnread(true);
+        }
+        renderSuggestions();
+
+        // Deep link: /#support opens the chat (e.g. from a help page).
+        if (window.location.hash === '#support') openChat();
     }
 
     // ---- Printable invoice ----

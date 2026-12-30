@@ -7,6 +7,7 @@ use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PropertyController;
+use App\Http\Controllers\SupportBotController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
@@ -23,6 +24,19 @@ Route::post('/properties/{property}/compare', [CompareController::class, 'toggle
 Route::post('/compare/clear', [CompareController::class, 'clear'])->name('compare.clear');
 
 Route::get('/estimate', EstimateController::class)->name('estimate');
+
+Route::post('/support/ask', SupportBotController::class)
+    ->middleware('throttle:60,1')
+    ->name('support.ask');
+
+Route::post('/support/rate', [SupportBotController::class, 'rate'])
+    ->middleware('throttle:30,1')
+    ->name('support.rate');
+
+// Behind-the-scenes bot report (question/unanswered log, handoffs).
+// Set SUPPORT_REPORT_TOKEN in .env to require ?token=… in production.
+Route::get('/support/report', [SupportBotController::class, 'report'])
+    ->name('support.report');
 
 Route::get('/agents', [AgentController::class, 'index'])->name('agents.index');
 Route::get('/about', [PageController::class, 'about'])->name('about');

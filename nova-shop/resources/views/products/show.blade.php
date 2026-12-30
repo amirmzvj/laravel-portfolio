@@ -1,6 +1,33 @@
 @extends('layouts.app')
 
 @section('title', $product->name)
+@section('description', $product->description)
+@section('og_type', 'product')
+
+@push('head')
+    <script type="application/ld+json">
+        {!! json_encode([
+            '@context' => 'https://schema.org',
+            '@type' => 'Product',
+            'name' => $product->name,
+            'description' => $product->description,
+            'image' => url($product->image),
+            'category' => $product->category->name,
+            'offers' => [
+                '@type' => 'Offer',
+                'priceCurrency' => 'IRR',
+                'price' => $product->price * 10,
+                'availability' => $product->stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+                'url' => route('products.show', $product),
+            ],
+            'aggregateRating' => [
+                '@type' => 'AggregateRating',
+                'ratingValue' => $product->reviews_average ?? $product->rating,
+                'reviewCount' => max(1, (int) ($product->reviews_count ?? 0)),
+            ],
+        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
+    </script>
+@endpush
 
 @section('content')
     <section class="section container">
@@ -50,12 +77,41 @@
                     <strong>{{ \App\Support\Fa::money($product->price) }}</strong>
                 </div>
 
+                <div class="delivery-box">
+                    <div class="delivery-row">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18H3c-.6 0-1-.4-1-1V7c0-.6.4-1 1-1h10c.6 0 1 .4 1 1v11M14 9h4l4 4v4c0 .6-.4 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+                        <span>
+                            تحویل تقریبی:
+                            <strong>{{ \App\Support\Fa::jalaliDate($deliveryFrom, true) }}</strong>
+                            تا
+                            <strong>{{ \App\Support\Fa::jalaliDate($deliveryTo, true) }}</strong>
+                            @if ($product->price >= 500000)
+                                — <span class="free-shipping-note">ارسال این کالا رایگان است</span>
+                            @endif
+                        </span>
+                    </div>
+                    <div class="delivery-row">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+                        <span>
+                            خرید اقساطی:
+                            <strong>{{ \App\Support\Fa::digits(4) }} قسط بدون بهره</strong>
+                            — هر قسط {{ \App\Support\Fa::money($installment) }}
+                        </span>
+                    </div>
+                </div>
+
                 @if ($product->stock > 0)
-                    <p class="stock-ok">موجود در انبار
-                        @if ($product->stock <= 10)
-                            — فقط {{ \App\Support\Fa::digits($product->stock) }} عدد باقی مانده
-                        @endif
-                    </p>
+                    @if ($product->stock <= 10)
+                        <div class="stock-urgency" role="status">
+                            <strong>فقط {{ \App\Support\Fa::digits($product->stock) }} عدد باقی مانده!</strong>
+                            <span>{{ \App\Support\Fa::digits($product->sold_percent) }}٪ از موجودی این کالا فروخته شده؛ اگه دوستش داری زودتر سفارش بده.</span>
+                            <div class="stock-progress" aria-hidden="true">
+                                <div class="stock-progress-bar" style="width: {{ $product->sold_percent }}%"></div>
+                            </div>
+                        </div>
+                    @else
+                        <p class="stock-ok">موجود در انبار</p>
+                    @endif
                     <div class="detail-actions">
                         <form class="add-to-cart-form" action="{{ route('cart.add', $product) }}" method="post">
                             @csrf
@@ -94,6 +150,22 @@
             @endif
         </div>
 
+        @if ($product->reviews->isNotEmpty())
+            <div class="rating-distribution reveal" aria-label="توزیع امتیازهای مشتری‌ها">
+                @foreach ($ratingDistribution as $stars => $count)
+                    @php $percent = $product->reviews->count() ? round($count / $product->reviews->count() * 100) : 0; @endphp
+                    <div class="rating-bar-row">
+                        <span class="rating-bar-label">{{ \App\Support\Fa::digits($stars) }} ستاره</span>
+                        <div class="rating-bar" role="img"
+                             aria-label="{{ \App\Support\Fa::digits($percent) }} درصد از نظرها {{ \App\Support\Fa::digits($stars) }} ستاره">
+                            <div class="rating-bar-fill" style="width: {{ $percent }}%"></div>
+                        </div>
+                        <span class="rating-bar-count">{{ \App\Support\Fa::digits($count) }} نظر ({{ \App\Support\Fa::digits($percent) }}٪)</span>
+                    </div>
+                @endforeach
+            </div>
+        @endif
+
         <div class="reviews-layout">
             <div class="reviews-list">
                 @forelse ($product->reviews as $review)
@@ -102,7 +174,7 @@
                             <span class="review-avatar" aria-hidden="true">{{ mb_substr($review->name, 0, 1) }}</span>
                             <div>
                                 <strong>{{ $review->name }}</strong>
-                                <small>{{ \App\Support\Fa::digits($review->created_at->format('Y/m/d')) }}</small>
+                                <small>{{ \App\Support\Fa::jalaliDate($review->created_at) }}</small>
                             </div>
                             <span class="review-stars" aria-label="امتیاز {{ \App\Support\Fa::digits($review->rating) }} از ۵">
                                 @for ($i = 1; $i <= 5; $i++)<span @class(['star', 'filled' => $i <= $review->rating])>★</span>@endfor
@@ -148,6 +220,22 @@
     </section>
 
     @include('partials.recently-viewed')
+
+    @if ($bundle->isNotEmpty())
+        <section class="section container">
+            <div class="section-head reveal">
+                <div>
+                    <span class="eyebrow">پیشنهاد همراه خرید</span>
+                    <h2>خریداران این کالا این‌ها را هم خریده‌اند</h2>
+                </div>
+            </div>
+            <div class="product-grid">
+                @foreach ($bundle as $bundleProduct)
+                    @include('partials.product-card', ['product' => $bundleProduct])
+                @endforeach
+            </div>
+        </section>
+    @endif
 
     @if ($related->isNotEmpty())
         <section class="section section-alt">

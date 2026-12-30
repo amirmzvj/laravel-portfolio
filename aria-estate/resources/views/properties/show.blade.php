@@ -2,6 +2,7 @@
 
 @section('title', $property->title . ' | آریا استیت')
 @section('description', \Illuminate\Support\Str::limit($property->description, 150))
+@section('og_image', asset(ltrim($property->image ?? '', '/')))
 
 @section('content')
 <section class="section section-tight property-detail">
@@ -28,6 +29,12 @@
                     <span>{{ $property->rentLabel() }}</span>
                 @elseif ($property->pricePerMeter())
                     <span>هر متر {{ \App\Support\Fa::moneyShort($property->pricePerMeter()) }}</span>
+                @endif
+                @if ($signal = $property->neighborhoodPriceSignal())
+                    <span class="price-signal is-{{ $signal['tone'] }} price-signal-lg">
+                        {{ $signal['tone'] === 'below' ? '↓' : ($signal['tone'] === 'above' ? '↑' : '≈') }} {{ $signal['label'] }}
+                        <small>(میانگین هر متر {{ $signal['scope'] }}: {{ \App\Support\Fa::moneyShort($signal['avg_per_meter']) }})</small>
+                    </span>
                 @endif
                 <div class="detail-actions">
                     @php
@@ -215,6 +222,8 @@
                 <figcaption id="lightboxCounter"></figcaption>
             </figure>
             <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="عکس بعدی">‹</button>
+            <button type="button" class="lightbox-play" id="lightboxPlay" aria-pressed="false"
+                    aria-label="پخش اسلایدشو" title="پخش / توقف اسلایدشو">▶ اسلایدشو</button>
         </div>
 
         @include('partials.recently-viewed')

@@ -120,6 +120,64 @@ class Property extends Model
         return (int) round($this->price / $this->area);
     }
 
+    /**
+     * This sale property's price per metre versus the average of its
+     * neighborhood (real DB average of active sale listings). When the
+     * neighborhood has fewer than two sale listings, the city average
+     * is used instead and labelled as such.
+     *
+     * @return array{avg_per_meter:int, diff_percent:int, label:string, tone:string, samples:int, scope:string}|null
+     */
+    public function neighborhoodPriceSignal(): ?array
+    {
+        $perMeter = $this->pricePerMeter();
+        if (! $perMeter) {
+            return null;
+        }
+
+        $average = function (string $column, string $value): array {
+            $row = static::active()
+                ->where('transaction', 'sale')
+                ->where('area', '>', 0)
+                ->where($column, $value)
+                ->selectRaw('COUNT(*) as samples, AVG(price * 1.0 / area) as avg_per_meter')
+                ->first();
+
+            return [(int) $row->samples, $row->avg_per_meter !== null ? (int) round($row->avg_per_meter) : null];
+        };
+
+        [$samples, $avg] = $average('neighborhood', $this->neighborhood);
+        $scope = 'محله';
+        if ($samples < 2 || ! $avg) {
+            [$samples, $avg] = $average('city', $this->city);
+            $scope = $this->city;
+        }
+        if ($samples < 2 || ! $avg) {
+            return null;
+        }
+
+        $diff = (int) round(($perMeter - $avg) / $avg * 100);
+        if (abs($diff) < 2) {
+            $label = 'هم‌سطح میانگین ' . $scope;
+            $tone = 'near';
+        } elseif ($diff < 0) {
+            $label = Fa::digits(abs($diff)) . '٪ پایین‌تر از میانگین ' . $scope;
+            $tone = 'below';
+        } else {
+            $label = Fa::digits($diff) . '٪ بالاتر از میانگین ' . $scope;
+            $tone = 'above';
+        }
+
+        return [
+            'avg_per_meter' => $avg,
+            'diff_percent' => $diff,
+            'label' => $label,
+            'tone' => $tone,
+            'samples' => $samples,
+            'scope' => $scope,
+        ];
+    }
+
     /** @return array<string, bool> feature label => available */
     public function features(): array
     {

@@ -39,6 +39,12 @@
                 <li>طبقه <strong>{{ \App\Support\Fa::digits($property->floor) }}</strong></li>
             @endif
         </ul>
+        @if ($signal = $property->neighborhoodPriceSignal())
+            <span class="price-signal is-{{ $signal['tone'] }}"
+                  title="میانگین هر متر {{ $signal['scope'] }}: {{ \App\Support\Fa::moneyShort($signal['avg_per_meter']) }}">
+                {{ $signal['tone'] === 'below' ? '↓' : ($signal['tone'] === 'above' ? '↑' : '≈') }} {{ $signal['label'] }}
+            </span>
+        @endif
         <div class="property-card-footer">
             @if ($property->agent)
                 <span class="agent-mini">

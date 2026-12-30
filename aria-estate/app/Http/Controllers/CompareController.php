@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Property;
 use App\Support\Selection;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class CompareController extends Controller
@@ -16,7 +18,7 @@ class CompareController extends Controller
         return view('compare.index', compact('properties'));
     }
 
-    public function toggle(Property $property): RedirectResponse
+    public function toggle(Request $request, Property $property): RedirectResponse|JsonResponse
     {
         $result = Selection::toggleCompare($property);
 
@@ -25,6 +27,14 @@ class CompareController extends Controller
             'removed' => 'ملک از فهرست مقایسه حذف شد.',
             default => 'حداکثر ' . \App\Support\Fa::digits(Selection::COMPARE_MAX) . ' ملک را می‌توانید مقایسه کنید؛ اول یکی را حذف کنید.',
         };
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'ok' => $result !== 'full',
+                'active' => $result === 'added',
+                'message' => $message,
+            ]);
+        }
 
         return back()->with('notice', $message);
     }

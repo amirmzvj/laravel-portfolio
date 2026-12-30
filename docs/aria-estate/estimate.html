@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>برآورد قیمت ملک | آریا استیت</title>
+    <meta name="description" content="ملکتان چقدر می‌ارزد؟ برآورد لحظه‌ای قیمت بر اساس میانگین قیمت هر متر محله.">
+    <meta name="csrf-token" content="demo">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:site_name" content="آریا استیت">
+    <meta property="og:title" content="برآورد قیمت ملک | آریا استیت">
+    <meta property="og:description" content="ملکتان چقدر می‌ارزد؟ برآورد لحظه‌ای قیمت بر اساس میانگین قیمت هر متر محله.">
+    <meta property="og:url" content="./estimate.html">
+    <meta property="og:image" content="./images/photo-1613490493576-7fde63acd811.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+        <script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateAgent","name":"آریا استیت","url":"","telephone":"+98-41-33333333","email":"info@ariaestate.ir","address":{"@type":"PostalAddress","addressLocality":"تبریز","streetAddress":"ولیعصر، خیابان پروین اعتصامی، ساختمان آریا، طبقه همکف","addressCountry":"IR"},"openingHours":"Sa-Th 09:00-21:00","areaServed":["تبریز","تهران"]}</script>
+        <script>
+        // Apply the saved theme before first paint to avoid a flash.
+        try {
+            var savedTheme = localStorage.getItem('aria-theme');
+            if (savedTheme === 'dark' || savedTheme === 'light') {
+                document.documentElement.setAttribute('data-theme', savedTheme);
+            }
+        } catch (e) { /* localStorage unavailable: keep the light theme */ }
+    </script>
+    <link rel="stylesheet" href="./css/app.css">
+</head>
+<body><div dir="rtl" style="position:relative;z-index:9999;background:#111827;color:#f9fafb;font:14px/1.9 Vazirmatn,Tahoma,sans-serif;text-align:center;padding:8px 12px">نسخه‌ی نمایشی استاتیک روی GitHub Pages — بات پشتیبانی در این نسخه سمت‌کاربر (با داده‌های نمونه) کار می‌کند و عملیات سروری مثل ثبت سفارش یا رزرو بازدید ثبت نمی‌شوند. <a href="./../index.html" style="color:#fbbf24">بازگشت به فهرست دموها</a> · <a href="https://github.com/amirmzvj/laravel-portfolio" style="color:#fbbf24">کد منبع در GitHub</a></div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+        <a href="./index.html" class="brand">
+            <span class="brand-mark">آ</span>
+            <span class="brand-text"><span>آریا <strong>استیت</strong></span><small>ARIA ESTATE</small></span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="main-nav" id="mainNav">
+            <a href="./index.html" class="">خانه</a>
+            <a href="./properties.html" class="">املاک</a>
+            <a href="./estimate.html" class="active">برآورد قیمت</a>
+            <a href="./agents.html" class="">مشاوران</a>
+            <a href="./about.html" class="">درباره ما</a>
+            <a href="./contact.html" class="">تماس</a>
+        </nav>
+
+        <div class="header-actions">
+            <button type="button" class="header-icon-btn theme-toggle" id="themeToggle"
+                    aria-label="تغییر حالت روشن و تیره" title="حالت روشن / تیره">
+                <span class="header-icon" id="themeToggleIcon">☾</span>
+            </button>
+            <a href="./favorites.html" class="header-icon-btn " aria-label="علاقه‌مندی‌ها" title="علاقه‌مندی‌ها">
+                <span class="header-icon">♥</span>
+                            </a>
+            <a href="./compare.html" class="header-icon-btn " aria-label="مقایسه ملک‌ها" title="مقایسه ملک‌ها">
+                <span class="header-icon">⚖</span>
+                            </a>
+        </div>
+
+        <a href="tel:+984133333333" class="header-phone">
+            <span class="header-phone-label">مشاوره رایگان</span>
+            <span class="header-phone-number" dir="ltr">۰۴۱ - ۳۳۳۳ ۳۳۳۳</span>
+        </a>
+    </div>
+</header>
+
+    
+    <main>
+        <section class="page-hero">
+    <div class="container">
+        <span class="section-eyebrow">برآوردگر قیمت آریا</span>
+        <h1>ملکت چقدر می‌ارزه؟</h1>
+        <p>مشخصات ملک را وارد کنید تا بر اساس فایل‌های فعال همان محله، بازه‌ی قیمت تقریبی را همین حالا ببینید.</p>
+    </div>
+</section>
+
+<section class="section section-tight">
+    <div class="container">
+        <div class="estimate-layout">
+            <form class="estimate-form reveal" method="GET" action="./estimate.html" id="estimateForm"
+                  data-overall-avg="100051477"
+                  data-hoods='{"\u0627\u0626\u0644\u200c\u06af\u0644\u06cc":{"avg":77777778,"samples":1},"\u0628\u0627\u063a\u0645\u06cc\u0634\u0647":{"avg":61306090,"samples":2},"\u0631\u0634\u062f\u06cc\u0647":{"avg":71515152,"samples":1},"\u0648\u0644\u06cc\u0639\u0635\u0631":{"avg":89062500,"samples":1},"\u0632\u0639\u0641\u0631\u0627\u0646\u06cc\u0647":{"avg":64406780,"samples":1},"\u0633\u0639\u0627\u062f\u062a\u200c\u0622\u0628\u0627\u062f":{"avg":128000000,"samples":1},"\u0634\u0647\u0631\u06a9 \u063a\u0631\u0628":{"avg":108064516,"samples":1},"\u0641\u0631\u0634\u062a\u0647":{"avg":239024390,"samples":1}}'>
+                <label>محله
+                    <select name="neighborhood" id="estimateNeighborhood" required>
+                        <option value="">انتخاب محله…</option>
+                                                    <option value="ائل‌گلی" >
+                                ائل‌گلی (تبریز)
+                            </option>
+                                                    <option value="باغمیشه" >
+                                باغمیشه (تبریز)
+                            </option>
+                                                    <option value="رشدیه" >
+                                رشدیه (تبریز)
+                            </option>
+                                                    <option value="ولیعصر" >
+                                ولیعصر (تبریز)
+                            </option>
+                                                    <option value="زعفرانیه" >
+                                زعفرانیه (تبریز)
+                            </option>
+                                                    <option value="سعادت‌آباد" >
+                                سعادت‌آباد (تهران)
+                            </option>
+                                                    <option value="شهرک غرب" >
+                                شهرک غرب (تهران)
+                            </option>
+                                                    <option value="فرشته" >
+                                فرشته (تهران)
+                            </option>
+                                            </select>
+                </label>
+                
+                <label>متراژ (متر مربع)
+                    <input type="number" name="area" id="estimateArea" min="20" max="5000" required
+                           value="120" placeholder="مثلاً ۱۲۰">
+                </label>
+                
+                <label>تعداد اتاق خواب
+                    <select name="rooms" id="estimateRooms">
+                                                    <option value="0" >
+                                بدون اتاق (سوئیت)
+                            </option>
+                                                    <option value="1" >
+                                ۱ خواب
+                            </option>
+                                                    <option value="2" selected>
+                                ۲ خواب
+                            </option>
+                                                    <option value="3" >
+                                ۳ خواب
+                            </option>
+                                                    <option value="4" >
+                                ۴ خواب
+                            </option>
+                                                    <option value="5" >
+                                ۵ خواب
+                            </option>
+                                                    <option value="6" >
+                                ۶ خواب
+                            </option>
+                                            </select>
+                </label>
+
+                <label>سال ساخت (شمسی)
+                    <input type="number" name="year_built" id="estimateYear" min="1300" max="1410"
+                           value="1400" placeholder="مثلاً ۱۴۰۰">
+                </label>
+                
+                <label>نوع ملک
+                    <select name="type" id="estimateType">
+                                                    <option value="apartment" selected>آپارتمان</option>
+                                                    <option value="penthouse" >پنت‌هاوس</option>
+                                                    <option value="villa" >ویلا</option>
+                                                    <option value="duplex" >دوبلکس</option>
+                                            </select>
+                </label>
+
+                <button type="submit" class="btn btn-gold btn-block">برآورد قیمت</button>
+                <p class="estimate-hint">نتیجه با تغییر هر فیلد به‌صورت زنده به‌روز می‌شود.</p>
+            </form>
+
+            <div class="estimate-result reveal" id="estimateResult">
+                                    <span class="estimate-result-eyebrow">بازه‌ی تخمینی قیمت ملک شما</span>
+                    <strong class="estimate-range" id="estimateRange">محله و متراژ را انتخاب کنید</strong>
+                    <span class="estimate-mid" id="estimateMid">برآورد میانی همین‌جا نمایش داده می‌شود.</span>
+                    <dl class="estimate-facts">
+                        <div><dt>میانگین قیمت هر متر</dt><dd id="estimateAvg">—</dd></div>
+                        <div><dt>مبنای محاسبه</dt><dd id="estimateBasis">—</dd></div>
+                        <div><dt>سن بنا</dt><dd id="estimateAge">—</dd></div>
+                    </dl>
+                
+                <div class="estimate-method">
+                    <h3>روش محاسبه</h3>
+                    <p>
+                        میانگین قیمت هر متر مربعِ ملک‌های فروشی فعالِ همان محله را از دیتابیس می‌گیریم
+                        (اگر محله کمتر از ۲ فایل فروشی داشته باشد، میانگین کل شهرها مبنا قرار می‌گیرد)،
+                        در متراژ ضرب می‌کنیم و بر اساس نوع ملک (پنت‌هاوس و ویلا ضریب بالاتر)،
+                        سن بنا (هر سال حدود ۰٫۸٪ کاهش، حداکثر ۲۰٪) و تناسب تعداد اتاق با متراژ تعدیل می‌کنیم.
+                        بازه‌ی نهایی ±۱۰٪ حول برآورد میانی است. این عدد تقریبی است و برای قیمت‌گذاری دقیق،
+                        کارشناسی حضوری رایگان آریا را پیشنهاد می‌کنیم.
+                    </p>
+                    <a href="./contact.html" class="btn btn-outline">درخواست کارشناسی رایگان</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+        <div class="afford-card reveal" id="affordCalc">
+            <div class="afford-head">
+                <span class="section-eyebrow">توان خرید شما</span>
+                <h2>با قسط ماهانه‌تان چقدر می‌توانید بخرید؟</h2>
+                <p>قسطی را که ماهانه از پسش برمی‌آیید و پیش‌پرداختتان را مشخص کنید تا حداکثر وام و بودجه خریدتان را زنده حساب کنیم.</p>
+            </div>
+
+            <div class="afford-grid">
+                <div class="afford-fields">
+                    <div class="calc-field">
+                        <label for="affordMonthly">قسط ماهانه قابل پرداخت <span id="affordMonthlyLabel"></span></label>
+                        <input type="range" id="affordMonthly" min="5000000" max="200000000" step="5000000" value="30000000">
+                    </div>
+                    <div class="calc-field">
+                        <label for="affordDown">پیش‌پرداخت <span id="affordDownLabel"></span></label>
+                        <input type="range" id="affordDown" min="0" max="20000000000" step="500000000" value="3000000000">
+                    </div>
+                    <div class="calc-field">
+                        <label for="affordTerm">مدت بازپرداخت <span id="affordTermLabel"></span></label>
+                        <input type="range" id="affordTerm" min="3" max="20" step="1" value="10">
+                    </div>
+                    <div class="calc-field">
+                        <label for="affordRate">نرخ سود سالانه <span id="affordRateLabel"></span></label>
+                        <input type="range" id="affordRate" min="0" max="30" step="0.5" value="18">
+                    </div>
+                </div>
+
+                <div class="afford-results">
+                    <div class="afford-result-main">
+                        <span>بودجه خرید شما</span>
+                        <strong id="affordBudget">—</strong>
+                    </div>
+                    <dl class="afford-facts">
+                        <div><dt>حداکثر وام</dt><dd id="affordLoan">—</dd></div>
+                        <div><dt>پیش‌پرداخت</dt><dd id="affordDownOut">—</dd></div>
+                        <div><dt>مجموع اقساط پرداختی</dt><dd id="affordTotal">—</dd></div>
+                    </dl>
+                    <a href="./properties.html?transaction=sale" class="btn btn-gold btn-block" id="affordLink">
+                        مشاهده ملک‌های در بودجه شما
+                    </a>
+                    <p class="calculator-note">محاسبه تقریبی است و شرایط نهایی وام به بانک و اعتبارسنجی شما بستگی دارد.</p>
+                </div>
+            </div>
+        </div>
+</section>
+    </main>
+
+    <footer class="site-footer">
+    <div class="container footer-grid">
+        <div class="footer-col footer-brand">
+            <a href="./index.html" class="brand">
+                <span class="brand-mark">آ</span>
+                <span class="brand-text">آریا <strong>استیت</strong><small>ARIA ESTATE</small></span>
+            </a>
+            <p>از سال ۱۳۹۲ در کنار خریداران و فروشندگان املاک لوکس تبریز و تهران؛ با فایل‌های منتخب، قیمت‌گذاری شفاف و همراهی تا لحظه‌ی تحویل سند.</p>
+        </div>
+
+        <div class="footer-col">
+            <h4>دسترسی سریع</h4>
+            <ul>
+                <li><a href="./properties.html?transaction=sale">خرید ملک</a></li>
+                <li><a href="./properties.html?transaction=rent">رهن و اجاره</a></li>
+                <li><a href="./properties.html?type=penthouse">پنت‌هاوس‌ها</a></li>
+                <li><a href="./properties.html?type=villa">ویلاها</a></li>
+                <li><a href="./agents.html">مشاوران ما</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>محله‌های منتخب</h4>
+            <ul>
+                <li><a href="./properties.html?q=%D9%88%D9%84%DB%8C%D8%B9%D8%B5%D8%B1">ولیعصر تبریز</a></li>
+                <li><a href="./properties.html?q=%D8%B1%D8%B4%D8%AF%DB%8C%D9%87">رشدیه</a></li>
+                <li><a href="./properties.html?q=%D8%A7%D8%A6%D9%84%E2%80%8C%DA%AF%D9%84%DB%8C">ائل‌گلی</a></li>
+                <li><a href="./properties.html?q=%D9%81%D8%B1%D8%B4%D8%AA%D9%87">فرشته تهران</a></li>
+                <li><a href="./properties.html?q=%D8%B3%D8%B9%D8%A7%D8%AF%D8%AA%E2%80%8C%D8%A2%D8%A8%D8%A7%D8%AF">سعادت‌آباد</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>تماس با ما</h4>
+            <ul class="footer-contact">
+                <li>تبریز، ولیعصر، خیابان پروین اعتصامی، ساختمان آریا، طبقه همکف</li>
+                <li dir="ltr">۰۴۱ - ۳۳۳۳ ۳۳۳۳</li>
+                <li>info@ariaestate.ir</li>
+                <li>شنبه تا پنجشنبه، ۹ صبح تا ۹ شب</li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container">
+            <span>© ۲۰۲۶ آریا استیت — تمامی حقوق محفوظ است.</span>
+            <span>ساخته‌شده با لاراول</span>
+        </div>
+    </div>
+</footer>
+
+    
+    <button type="button" class="back-to-top" id="backToTop" aria-label="بازگشت به بالای صفحه">↑</button>
+
+    <div class="support-chat" id="supportChat" data-endpoint="./support/ask"
+     data-rate-endpoint="./support/rate">
+    <button type="button" class="support-fab" id="supportFab"
+            aria-label="گفت‌وگو با دستیار آریا استیت" aria-expanded="false" aria-controls="supportWindow">
+        <span class="support-fab-pulse" aria-hidden="true"></span>
+        <svg class="support-fab-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="support-badge" id="supportBadge" aria-hidden="true">۱</span>
+    </button>
+
+    <section class="support-window" id="supportWindow" role="dialog" aria-modal="false"
+             aria-label="گفت‌وگو با دستیار آریا استیت" hidden>
+        <header class="support-header">
+            <span class="support-avatar" aria-hidden="true">آ</span>
+            <div class="support-header-text">
+                <strong>دستیار آریا</strong>
+                <span class="support-status"><span class="support-status-dot" aria-hidden="true"></span>آنلاین — دستیار قانون‌محور، پاسخ‌گوی شبانه‌روزی</span>
+            </div>
+            <button type="button" class="support-header-btn" id="supportClear"
+                    aria-label="پاک کردن گفت‌وگو" title="پاک کردن گفت‌وگو">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m2 0v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6"
+                          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+            <button type="button" class="support-header-btn" id="supportClose"
+                    aria-label="بستن گفت‌وگو" title="بستن">×</button>
+        </header>
+
+        <div class="support-messages" id="supportMessages" role="log" aria-live="polite"
+             aria-relevant="additions" aria-label="پیام‌های گفت‌وگو"></div>
+        <div class="support-sr-only" id="supportLive" role="status" aria-live="polite"></div>
+
+        <div class="support-chips" id="supportChips" aria-label="پیشنهادهای سریع"></div>
+
+        <form class="support-form" id="supportForm">
+            <label class="support-sr-only" for="supportInput">پیام شما</label>
+            <input type="text" id="supportInput" maxlength="1000" autocomplete="off"
+                   aria-describedby="supportCounter"
+                   placeholder="بنویسید دنبال چه ملکی هستید…">
+            <span class="support-counter" id="supportCounter" hidden aria-hidden="true"></span>
+            <button type="submit" class="support-send" id="supportSend" aria-label="ارسال پیام">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z"
+                          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </form>
+    </section>
+</div>
+
+    <script src="./js/app.js" defer></script>
+<script src="./demo-bot.js" defer></script></body>
+</html>

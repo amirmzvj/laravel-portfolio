@@ -4,8 +4,17 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="description" content="نوا شاپ — فروشگاه اینترنتی کالای دیجیتال، مد، زیبایی و سبک زندگی با ارسال سریع و ضمانت اصالت کالا.">
+    <meta name="description" content="@yield('description', 'نوا شاپ — فروشگاه اینترنتی کالای دیجیتال، مد، زیبایی و سبک زندگی با ارسال سریع و ضمانت اصالت کالا.')">
+    <meta property="og:type" content="@yield('og_type', 'website')">
+    <meta property="og:site_name" content="نوا شاپ">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:title" content="@yield('title', 'نوا شاپ') | نوا شاپ">
+    <meta property="og:description" content="@yield('description', 'فروشگاه اینترنتی کالای دیجیتال، مد، زیبایی و سبک زندگی با ارسال سریع و ضمانت اصالت کالا.')">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:image" content="{{ url('/images/photo-1441986300917-64674bd600d8.jpg') }}">
+    <meta name="twitter:card" content="summary_large_image">
     <title>@yield('title', 'نوا شاپ') | نوا شاپ</title>
+    @stack('head')
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body>

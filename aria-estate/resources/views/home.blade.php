@@ -188,6 +188,65 @@
     </div>
 </section>
 
+
+@php
+    $faqs = [
+        ['چطور برای بازدید یک ملک وقت رزرو کنم؟',
+         'وارد صفحه همان ملک شوید و در فرم «رزرو بازدید»، یکی از ۷ روز آینده و یک بازه ساعتی را انتخاب کنید. مشاور ملک برای تأیید نهایی با شما تماس می‌گیرد.'],
+        ['کمیسیون و هزینه‌های جانبی خرید چقدر است؟',
+         'مشاوره و کارشناسی اولیه رایگان است. کمیسیون طبق تعرفه رسمی و قرارداد محاسبه و قبل از امضا شفاف اعلام می‌شود. هزینه‌های جانبی مثل مالیات نقل‌وانتقال و هزینه دفترخانه را هم مشاور قبل از معامله برایتان برآورد می‌کند.'],
+        ['قیمت ملکم را چطور برآورد کنم؟',
+         'در صفحه «برآورد قیمت» محله، متراژ، تعداد خواب و سال ساخت را وارد کنید تا بر اساس میانگین قیمت هر متر همان محله، بازه قیمت را زنده ببینید. برای قیمت‌گذاری دقیق، کارشناسی حضوری ما رایگان است.'],
+        ['برای خرید ملک چقدر وام می‌توانم بگیرم؟',
+         'در صفحه هر ملک فروشی ماشین‌حساب اقساط داریم؛ پیش‌پرداخت، مدت و نرخ سود را تنظیم کنید تا قسط ماهانه را ببینید. در صفحه برآورد قیمت هم می‌توانید برعکس حساب کنید: با قسط ماهانه دلخواهتان، حداکثر وام و بودجه خرید چقدر می‌شود.'],
+        ['می‌خواهم ملکم را بفروشم؛ از کجا شروع کنم؟',
+         'از صفحه تماس درخواست کارشناسی رایگان ثبت کنید. بعد از قیمت‌گذاری، عکاسی حرفه‌ای انجام می‌شود و ملک به خریداران منتخب آریا معرفی می‌شود؛ تا تحویل سند هم کنارتان هستیم.'],
+        ['در چه شهرها و محله‌هایی ملک دارید و ساعت کاری‌تان چیست؟',
+         'در تبریز (ولیعصر، رشدیه، ائل‌گلی، زعفرانیه، باغمیشه) و تهران (فرشته، سعادت‌آباد، شهرک غرب) فایل فعال داریم. دفتر ما شنبه تا پنجشنبه ۹ صبح تا ۹ شب باز است و دستیار آنلاین سایت شبانه‌روزی پاسخ‌گوست.'],
+    ];
+    $faqJsonLd = json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'FAQPage',
+        'mainEntity' => collect($faqs)->map(fn ($faq) => [
+            '@type' => 'Question',
+            'name' => $faq[0],
+            'acceptedAnswer' => ['@type' => 'Answer', 'text' => $faq[1]],
+        ])->all(),
+    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+@endphp
+
+@push('head')
+    <script type="application/ld+json">{!! $faqJsonLd !!}</script>
+@endpush
+
+<section class="section section-soft faq-section">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="section-eyebrow">پرسش‌های متداول</span>
+            <h2>سؤال‌هایی که زیاد از ما می‌پرسند</h2>
+            <p>پاسخ کوتاه و شفاف؛ برای جزئیات بیشتر، دستیار آنلاین پایین صفحه یا مشاوران ما در دسترس‌اند.</p>
+        </div>
+
+        <div class="faq-list">
+            @foreach ($faqs as $index => $faq)
+                <div class="faq-item reveal">
+                    <h3>
+                        <button type="button" class="faq-question" id="faqQuestion{{ $index }}"
+                                aria-expanded="false" aria-controls="faqPanel{{ $index }}">
+                            <span>{{ $faq[0] }}</span>
+                            <span class="faq-chevron" aria-hidden="true">⌄</span>
+                        </button>
+                    </h3>
+                    <div class="faq-panel" id="faqPanel{{ $index }}" role="region"
+                         aria-labelledby="faqQuestion{{ $index }}" hidden>
+                        <p>{{ $faq[1] }}</p>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+
 <section class="cta-band">
     <div class="container cta-inner reveal">
         <div>

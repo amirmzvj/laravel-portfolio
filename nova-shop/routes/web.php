@@ -7,6 +7,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\OrderTrackingController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ShopController;
+use App\Http\Controllers\SupportBotController;
 use App\Http\Controllers\WishlistController;
 use Illuminate\Support\Facades\Route;
 
@@ -38,3 +39,8 @@ Route::post('/wishlist/{product}', [WishlistController::class, 'toggle'])->name(
 
 Route::get('/track-order', [OrderTrackingController::class, 'index'])->name('orders.track');
 Route::post('/track-order', [OrderTrackingController::class, 'search'])->name('orders.track.search');
+
+Route::post('/support/ask', [SupportBotController::class, 'ask'])->name('support.ask');
+Route::post('/support/rate', [SupportBotController::class, 'rate'])
+    ->middleware('throttle:30,1')
+    ->name('support.rate');

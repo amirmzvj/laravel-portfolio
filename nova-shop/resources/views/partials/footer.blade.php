@@ -19,8 +19,8 @@
         <nav aria-label="خدمات مشتریان">
             <h3>خدمات مشتریان</h3>
             <a href="{{ route('orders.track') }}">پیگیری سفارش</a>
-            <a href="#">شرایط بازگشت کالا</a>
-            <a href="#">پرسش‌های متداول</a>
+            <a href="{{ route('home') }}#faq">شرایط بازگشت کالا</a>
+            <a href="{{ route('home') }}#faq">پرسش‌های متداول</a>
             <a href="#">حریم خصوصی</a>
         </nav>
         <div>

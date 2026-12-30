@@ -5,6 +5,35 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'آریا استیت | املاک لوکس تبریز و تهران')</title>
     <meta name="description" content="@yield('description', 'آریا استیت؛ خرید، فروش و اجاره املاک لوکس در تبریز و تهران با مشاوران متخصص.')">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:site_name" content="آریا استیت">
+    <meta property="og:title" content="@yield('title', 'آریا استیت | املاک لوکس تبریز و تهران')">
+    <meta property="og:description" content="@yield('description', 'آریا استیت؛ خرید، فروش و اجاره املاک لوکس در تبریز و تهران با مشاوران متخصص.')">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:image" content="@yield('og_image', asset('images/photo-1613490493576-7fde63acd811.jpg'))">
+    <meta name="twitter:card" content="summary_large_image">
+    @php
+        $orgJsonLd = json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'RealEstateAgent',
+        'name' => 'آریا استیت',
+        'url' => url('/'),
+        'telephone' => '+98-41-33333333',
+        'email' => 'info@ariaestate.ir',
+        'address' => [
+            '@type' => 'PostalAddress',
+            'addressLocality' => 'تبریز',
+            'streetAddress' => 'ولیعصر، خیابان پروین اعتصامی، ساختمان آریا، طبقه همکف',
+            'addressCountry' => 'IR',
+        ],
+        'openingHours' => 'Sa-Th 09:00-21:00',
+        'areaServed' => ['تبریز', 'تهران'],
+        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    @endphp
+    <script type="application/ld+json">{!! $orgJsonLd !!}</script>
+    @stack('head')
     <script>
         // Apply the saved theme before first paint to avoid a flash.
         try {
@@ -34,6 +63,8 @@
     @include('partials.compare-bar')
 
     <button type="button" class="back-to-top" id="backToTop" aria-label="بازگشت به بالای صفحه">↑</button>
+
+    @include('partials.support-chat')
 
     <script src="{{ asset('js/app.js') }}" defer></script>
 </body>

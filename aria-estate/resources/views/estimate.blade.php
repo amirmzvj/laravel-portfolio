@@ -106,5 +106,50 @@
             </div>
         </div>
     </div>
+
+        <div class="afford-card reveal" id="affordCalc">
+            <div class="afford-head">
+                <span class="section-eyebrow">توان خرید شما</span>
+                <h2>با قسط ماهانه‌تان چقدر می‌توانید بخرید؟</h2>
+                <p>قسطی را که ماهانه از پسش برمی‌آیید و پیش‌پرداختتان را مشخص کنید تا حداکثر وام و بودجه خریدتان را زنده حساب کنیم.</p>
+            </div>
+
+            <div class="afford-grid">
+                <div class="afford-fields">
+                    <div class="calc-field">
+                        <label for="affordMonthly">قسط ماهانه قابل پرداخت <span id="affordMonthlyLabel"></span></label>
+                        <input type="range" id="affordMonthly" min="5000000" max="200000000" step="5000000" value="30000000">
+                    </div>
+                    <div class="calc-field">
+                        <label for="affordDown">پیش‌پرداخت <span id="affordDownLabel"></span></label>
+                        <input type="range" id="affordDown" min="0" max="20000000000" step="500000000" value="3000000000">
+                    </div>
+                    <div class="calc-field">
+                        <label for="affordTerm">مدت بازپرداخت <span id="affordTermLabel"></span></label>
+                        <input type="range" id="affordTerm" min="3" max="20" step="1" value="10">
+                    </div>
+                    <div class="calc-field">
+                        <label for="affordRate">نرخ سود سالانه <span id="affordRateLabel"></span></label>
+                        <input type="range" id="affordRate" min="0" max="30" step="0.5" value="18">
+                    </div>
+                </div>
+
+                <div class="afford-results">
+                    <div class="afford-result-main">
+                        <span>بودجه خرید شما</span>
+                        <strong id="affordBudget">—</strong>
+                    </div>
+                    <dl class="afford-facts">
+                        <div><dt>حداکثر وام</dt><dd id="affordLoan">—</dd></div>
+                        <div><dt>پیش‌پرداخت</dt><dd id="affordDownOut">—</dd></div>
+                        <div><dt>مجموع اقساط پرداختی</dt><dd id="affordTotal">—</dd></div>
+                    </dl>
+                    <a href="{{ route('properties.index', ['transaction' => 'sale']) }}" class="btn btn-gold btn-block" id="affordLink">
+                        مشاهده ملک‌های در بودجه شما
+                    </a>
+                    <p class="calculator-note">محاسبه تقریبی است و شرایط نهایی وام به بانک و اعتبارسنجی شما بستگی دارد.</p>
+                </div>
+            </div>
+        </div>
 </section>
 @endsection

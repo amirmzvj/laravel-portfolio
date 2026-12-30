@@ -31,8 +31,32 @@ class PropertyController extends Controller
                 $q->where('title', 'like', $term)
                     ->orWhere('neighborhood', 'like', $term)
                     ->orWhere('city', 'like', $term)
-                    ->orWhere('address', 'like', $term);
+                    ->orWhere('address', 'like', $term)
+                    ->orWhere('description', 'like', $term);
             });
+        }
+
+        if ($request->filled('neighborhood')) {
+            $query->where('neighborhood', $request->neighborhood);
+        }
+
+        if ($request->filled('city')) {
+            $query->where('city', $request->city);
+        }
+
+        foreach (['parking', 'elevator', 'storage', 'balcony'] as $feature) {
+            if ($request->boolean($feature)) {
+                $query->where($feature, true);
+            }
+        }
+
+        if ($request->boolean('featured')) {
+            $query->featured();
+        }
+
+        if ($request->filled('max_rent')) {
+            $query->where('transaction', 'rent')
+                ->where('rent', '<=', (int) $request->max_rent);
         }
 
         if ($request->filled('min_rooms')) {
@@ -70,8 +94,8 @@ class PropertyController extends Controller
         }
 
         match ($request->input('sort', 'newest')) {
-            'cheapest' => $query->orderByRaw('CASE WHEN transaction = ? THEN price ELSE mortgage END ASC', ['sale']),
-            'expensive' => $query->orderByRaw('CASE WHEN transaction = ? THEN price ELSE mortgage END DESC', ['sale']),
+            'cheapest' => $query->orderByRaw('CASE WHEN "transaction" = ? THEN price ELSE mortgage END ASC', ['sale']),
+            'expensive' => $query->orderByRaw('CASE WHEN "transaction" = ? THEN price ELSE mortgage END DESC', ['sale']),
             'largest' => $query->orderByDesc('area'),
             default => $query->latest(),
         };

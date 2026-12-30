@@ -14,11 +14,36 @@ class CartController extends Controller
 {
     public function index(): View
     {
+        $lines = Cart::lines();
+        $total = Cart::total();
+        $discount = Cart::discount();
+        $payable = $total - $discount;
+        $remainingForFreeShipping = max(0, 500_000 - $payable);
+
+        // Suggested add-ons: when close to free shipping, products that get
+        // the cart over the threshold come first (cheapest of those first).
+        $inCartIds = $lines->pluck('product.id');
+        $suggestions = Product::with('category')
+            ->whereNotIn('id', $inCartIds)
+            ->where('stock', '>', 0)
+            ->get()
+            ->sortBy(function (Product $product) use ($remainingForFreeShipping) {
+                if ($remainingForFreeShipping > 0 && $product->price >= $remainingForFreeShipping) {
+                    return [0, $product->price];
+                }
+
+                return [1, -$product->sales_count];
+            })
+            ->take(4)
+            ->values();
+
         return view('cart.index', [
-            'lines' => Cart::lines(),
-            'total' => Cart::total(),
-            'discount' => Cart::discount(),
+            'lines' => $lines,
+            'total' => $total,
+            'discount' => $discount,
             'coupon' => Coupon::applied(),
+            'suggestions' => $suggestions,
+            'remainingForFreeShipping' => $remainingForFreeShipping,
         ]);
     }
 
