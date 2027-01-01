@@ -43,7 +43,7 @@
             }
         } catch (e) { /* localStorage unavailable: keep the light theme */ }
     </script>
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=20270101ds">
 </head>
 <body>
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>

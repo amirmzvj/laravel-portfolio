@@ -15,7 +15,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <title>@yield('title', 'نوا شاپ') | نوا شاپ</title>
     @stack('head')
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=20270101ds">
 </head>
 <body>
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
