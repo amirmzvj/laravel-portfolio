@@ -122,16 +122,6 @@ def rewrite(html, site, out_rel):
     html = html.replace('href=""', f'href="{prefix}index.html"')
     html = re.sub(r'href="/(?=["#])', f'href="{prefix}index.html', html)
     html = html.replace('href="#faq"', f'href="{prefix}index.html#faq"')
-    # demo banner + shim
-    banner = (
-        '<div dir="rtl" style="position:relative;z-index:9999;background:#111827;color:#f9fafb;'
-        'font:14px/1.9 Vazirmatn,Tahoma,sans-serif;text-align:center;padding:8px 12px">'
-        "نسخه‌ی نمایشی استاتیک روی GitHub Pages — بات پشتیبانی در این نسخه سمت‌کاربر "
-        "(با داده‌های نمونه) کار می‌کند و عملیات سروری مثل ثبت سفارش یا رزرو بازدید ثبت نمی‌شوند. "
-        f'<a href="{prefix}../index.html" style="color:#fbbf24">بازگشت به فهرست دموها</a> · '
-        '<a href="https://github.com/amirmzvj/laravel-portfolio" style="color:#fbbf24">کد منبع در GitHub</a></div>'
-    )
-    html = re.sub(r"(<body[^>]*>)", r"\1" + banner, html, count=1)
     html = html.replace("</body>", f'<script src="{prefix}demo-bot.js" defer></script></body>')
     return html
 

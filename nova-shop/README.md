@@ -1,5 +1,7 @@
 # نوا شاپ — فروشگاه اینترنتی لاراولی
 
+**[دموی زنده](https://amirmzvj.github.io/laravel-portfolio/nova-shop/)**
+
 
 ## نمایی از سایت
 
