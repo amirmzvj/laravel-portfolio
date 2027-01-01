@@ -103,4 +103,9 @@ cd nova-shop && php artisan test     # 68 tests
 
 ---
 
-*Two production-style Persian (RTL) web applications built with Laravel 13: a luxury real-estate platform (property search, compare, favorites, mortgage calculator, price estimator, visit booking) and an e-commerce shop (AJAX cart, coupons, reviews, live search, order tracking). 82 feature tests, fully offline assets, no CDN.*
+*Two production-style Persian (RTL) web applications built with Laravel 13: a luxury real-estate platform (property search, compare, favorites, mortgage calculator, price estimator, visit booking) and an e-commerce shop (AJAX cart, coupons, reviews, live search, order tracking). 134 feature tests, fully offline assets, no CDN.*
+
+
+## License
+
+MIT — see [LICENSE](LICENSE).
